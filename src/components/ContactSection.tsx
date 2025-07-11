@@ -97,19 +97,19 @@ export const ContactSection = () => {
               <ContactItem
                 icon={Mail}
                 title="Email"
-                content="hello@alexchen.dev"
-                href="mailto:hello@alexchen.dev"
+                content="sahilgautam0097@gmail.com"
+                href="mailto:sahilgautam0097@gmail.com"
               />
               <ContactItem
                 icon={Phone}
                 title="Phone"
-                content="+1 (555) 123-4567"
-                href="tel:+15551234567"
+                content="+91-9369405874"
+                href="tel:+919369405874"
               />
               <ContactItem
                 icon={MapPin}
                 title="Location"
-                content="San Francisco, CA"
+                content="Kanpur, India"
                 href="#"
               />
             </div>

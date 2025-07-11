@@ -233,21 +233,7 @@ export const ProjectShowcaseFallback: React.FC = () => {
           </motion.div>
         </div>
 
-        {/* Bottom CTA */}
-        <motion.div
-          className="text-center mt-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-        >
-          <p className="text-muted-foreground mb-4">
-            Interested in working together?
-          </p>
-          <Button size="lg" className="px-8">
-            Get In Touch
-          </Button>
-        </motion.div>
+{/* Bottom CTA moved to after ProjectsSection */}
       </div>
     </section>
   );
