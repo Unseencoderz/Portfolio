@@ -6,11 +6,11 @@ import { Button } from '@/components/ui/button';
 import { useTheme } from '@/contexts/ThemeContext';
 
 const roles = [
-  "Creative Developer",
-  "Digital Artist", 
-  "UI/UX Designer",
-  "Full-Stack Developer",
-  "3D Enthusiast"
+  "Software Engineer",
+  "Full-Stack Developer", 
+  "MERN Stack Developer",
+  "Competitive Programmer",
+  "React Developer"
 ];
 
 export const HeroSection = () => {
@@ -201,14 +201,6 @@ export const HeroSection = () => {
               {/* Avatar Container with Glassmorphism */}
               <motion.div
                 className="relative w-full h-full rounded-full p-1 bg-gradient-to-r from-primary/50 via-blue-500/50 to-purple-500/50 backdrop-blur-sm"
-                animate={{
-                  rotate: [0, 360],
-                }}
-                transition={{
-                  duration: 20,
-                  repeat: Infinity,
-                  ease: "linear"
-                }}
                 whileHover={{ scale: 1.05 }}
               >
                 <div className="w-full h-full rounded-full bg-background/80 backdrop-blur-sm p-2 border border-white/20">
@@ -310,8 +302,8 @@ export const HeroSection = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.2, duration: 0.8 }}
           >
-            I craft beautiful, interactive digital experiences that bridge the gap between design and technology. 
-            From sleek web applications to immersive 3D experiences, I bring ideas to life with code and creativity.
+            Motivated software engineer dedicated to crafting creative solutions and enhancing code performance. 
+            Specializing in MERN stack development, I build scalable web applications that drive meaningful innovations.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -363,9 +355,9 @@ export const HeroSection = () => {
             transition={{ delay: 1.6, duration: 0.8 }}
           >
             {[
-              { icon: Github, href: 'https://github.com/sahilgautam', label: 'GitHub', color: 'hover:text-gray-400' },
+              { icon: Github, href: 'https://github.com/Unseencoderz', label: 'GitHub', color: 'hover:text-gray-400' },
               { icon: Linkedin, href: 'https://linkedin.com/in/sahilgautam', label: 'LinkedIn', color: 'hover:text-blue-400' },
-              { icon: Mail, href: 'mailto:sahil@sahilgautam.dev', label: 'Email', color: 'hover:text-green-400' },
+              { icon: Mail, href: 'mailto:sahilgautam0097@gmail.com', label: 'Email', color: 'hover:text-green-400' },
             ].map(({ icon: Icon, href, label, color }, index) => (
               <motion.a
                 key={label}

@@ -81,7 +81,7 @@ export const Navigation = () => {
                 }}
                 className="text-2xl font-bold gradient-text cursor-pointer relative"
               >
-                AC
+                SG
                 <motion.div
                   className="absolute -inset-2 bg-primary/20 rounded-full blur-md"
                   animate={{
@@ -245,9 +245,9 @@ export const Navigation = () => {
                 transition={{ delay: 0.6 }}
               >
                 {[
-                  { icon: Github, href: 'https://github.com', label: 'GitHub' },
-                  { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
-                  { icon: Mail, href: 'mailto:hello@alexchen.dev', label: 'Email' },
+                  { icon: Github, href: 'https://github.com/Unseencoderz', label: 'GitHub' },
+                  { icon: Linkedin, href: 'https://linkedin.com/in/sahilgautam', label: 'LinkedIn' },
+                  { icon: Mail, href: 'mailto:sahilgautam0097@gmail.com', label: 'Email' },
                 ].map(({ icon: Icon, href, label }) => (
                   <motion.a
                     key={label}

@@ -16,30 +16,39 @@ interface Project {
 const projects: Project[] = [
   {
     id: 1,
-    title: "E-Commerce Platform",
-    description: "Full-stack e-commerce solution with React, Node.js, and MongoDB",
-    tech: ["React", "Node.js", "MongoDB", "Stripe"],
-    githubUrl: "https://github.com/sahilgautam/ecommerce",
-    liveUrl: "https://ecommerce-demo.sahilgautam.dev",
+    title: "ChargeEase - EV Charging Platform",
+    description: "Comprehensive web platform to locate and manage EV charging stations with real-time slot booking and availability status",
+    tech: ["MERN Stack", "WebSockets", "Tailwind CSS", "Firebase"],
+    githubUrl: "https://github.com/Unseencoderz/chargeease",
+    liveUrl: "https://chargease.netlify.app/",
     color: "#3B82F6"
   },
   {
     id: 2,
-    title: "AI Chat Application",
-    description: "Real-time chat app with AI integration and modern UI",
-    tech: ["Next.js", "Socket.io", "OpenAI", "Tailwind"],
-    githubUrl: "https://github.com/sahilgautam/ai-chat",
-    liveUrl: "https://ai-chat.sahilgautam.dev",
+    title: "Realtime Multiplayer Game",
+    description: "4-in-a-row online game with real-time multiplayer functionality and integrated chat system",
+    tech: ["React", "Node.js", "Socket.io", "MongoDB"],
+    githubUrl: "https://github.com/Unseencoderz/Gaming-website",
+    liveUrl: "https://keen-hummingbird-2290d8.netlify.app/",
     color: "#8B5CF6"
   },
   {
     id: 3,
-    title: "Portfolio Website",
-    description: "Interactive 3D portfolio with Three.js and Framer Motion",
-    tech: ["React", "Three.js", "Framer Motion", "TypeScript"],
-    githubUrl: "https://github.com/sahilgautam/portfolio",
-    liveUrl: "https://sahilgautam.dev",
+    title: "DevStream - Dev Project Showcase",
+    description: "Collaborative platform for developers to showcase projects, connect via real-time chat, and receive feedback",
+    tech: ["MERN Stack", "Socket.io", "Firebase"],
+    githubUrl: "https://github.com/Unseencoderz/devstream",
+    liveUrl: "https://devstream.lovable.app/",
     color: "#10B981"
+  },
+  {
+    id: 4,
+    title: "Study Companion",
+    description: "Cross-platform study management app with schedule synchronization, progress tracking, and smart reminders",
+    tech: ["React", "MongoDB", "Kotlin", "Firebase"],
+    githubUrl: "https://github.com/Unseencoderz/Study-Companion",
+    liveUrl: "https://cse-aktu-exam.netlify.app/",
+    color: "#F59E0B"
   }
 ];
 

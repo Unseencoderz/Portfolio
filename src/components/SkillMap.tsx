@@ -19,39 +19,46 @@ interface Connection {
 }
 
 const skills: Skill[] = [
-  // Frontend
-  { id: 'react', name: 'React', level: 95, category: 'Frontend', x: 200, y: 150, color: '#61DAFB', icon: '⚛️' },
-  { id: 'typescript', name: 'TypeScript', level: 90, category: 'Language', x: 350, y: 100, color: '#3178C6', icon: '📘' },
-  { id: 'nextjs', name: 'Next.js', level: 85, category: 'Frontend', x: 100, y: 200, color: '#000000', icon: '▲' },
-  { id: 'tailwind', name: 'Tailwind CSS', level: 92, category: 'Styling', x: 300, y: 250, color: '#06B6D4', icon: '🎨' },
+  // Programming Languages
+  { id: 'javascript', name: 'JavaScript', level: 95, category: 'Language', x: 200, y: 150, color: '#F7DF1E', icon: '🟨' },
+  { id: 'python', name: 'Python', level: 85, category: 'Language', x: 350, y: 100, color: '#3776AB', icon: '�' },
+  { id: 'cpp', name: 'C++', level: 80, category: 'Language', x: 100, y: 200, color: '#00599C', icon: '💻' },
+  { id: 'java', name: 'Java', level: 70, category: 'Language', x: 300, y: 250, color: '#ED8B00', icon: '☕' },
   
-  // Backend
-  { id: 'nodejs', name: 'Node.js', level: 88, category: 'Backend', x: 500, y: 150, color: '#339933', icon: '🟢' },
-  { id: 'express', name: 'Express.js', level: 85, category: 'Backend', x: 450, y: 250, color: '#000000', icon: '🚂' },
-  { id: 'mongodb', name: 'MongoDB', level: 80, category: 'Database', x: 600, y: 200, color: '#47A248', icon: '🍃' },
+  // Frontend Technologies
+  { id: 'react', name: 'React', level: 95, category: 'Frontend', x: 500, y: 150, color: '#61DAFB', icon: '⚛️' },
+  { id: 'nextjs', name: 'Next.js', level: 90, category: 'Frontend', x: 450, y: 250, color: '#000000', icon: '▲' },
+  { id: 'vuejs', name: 'Vue.js', level: 85, category: 'Frontend', x: 600, y: 200, color: '#4FC08D', icon: '💚' },
+  { id: 'tailwind', name: 'Tailwind CSS', level: 92, category: 'Frontend', x: 550, y: 300, color: '#06B6D4', icon: '�' },
   
-  // Tools & Others
-  { id: 'git', name: 'Git', level: 90, category: 'Tools', x: 150, y: 350, color: '#F05032', icon: '📁' },
-  { id: 'docker', name: 'Docker', level: 75, category: 'DevOps', x: 400, y: 350, color: '#2496ED', icon: '🐋' },
-  { id: 'aws', name: 'AWS', level: 70, category: 'Cloud', x: 550, y: 300, color: '#FF9900', icon: '☁️' },
+  // Backend Technologies
+  { id: 'nodejs', name: 'Node.js', level: 90, category: 'Backend', x: 150, y: 350, color: '#339933', icon: '�' },
+  { id: 'express', name: 'Express.js', level: 85, category: 'Backend', x: 250, y: 300, color: '#000000', icon: '🚂' },
   
-  // 3D & Design
-  { id: 'threejs', name: 'Three.js', level: 78, category: 'Graphics', x: 250, y: 300, color: '#000000', icon: '🎮' },
-  { id: 'framer', name: 'Framer Motion', level: 88, category: 'Animation', x: 50, y: 300, color: '#0055FF', icon: '✨' },
+  // Databases
+  { id: 'mongodb', name: 'MongoDB', level: 88, category: 'Database', x: 400, y: 350, color: '#47A248', icon: '🍃' },
+  { id: 'firebase', name: 'Firebase', level: 85, category: 'Database', x: 50, y: 300, color: '#FFCA28', icon: '🔥' },
+  
+  // Tools & DevOps
+  { id: 'git', name: 'Git', level: 95, category: 'Tools', x: 100, y: 100, color: '#F05032', icon: '📁' },
+  { id: 'vscode', name: 'VS Code', level: 95, category: 'Tools', x: 450, y: 100, color: '#007ACC', icon: '⚡' },
+  { id: 'netlify', name: 'Netlify', level: 80, category: 'DevOps', x: 350, y: 350, color: '#00C7B7', icon: '🌐' },
 ];
 
 const connections: Connection[] = [
-  { from: 'react', to: 'typescript', strength: 9 },
+  { from: 'javascript', to: 'react', strength: 9 },
   { from: 'react', to: 'nextjs', strength: 8 },
-  { from: 'react', to: 'tailwind', strength: 7 },
-  { from: 'typescript', to: 'nodejs', strength: 8 },
+  { from: 'react', to: 'vuejs', strength: 6 },
+  { from: 'react', to: 'tailwind', strength: 8 },
+  { from: 'javascript', to: 'nodejs', strength: 9 },
   { from: 'nodejs', to: 'express', strength: 9 },
-  { from: 'nodejs', to: 'mongodb', strength: 7 },
-  { from: 'react', to: 'framer', strength: 8 },
-  { from: 'react', to: 'threejs', strength: 6 },
-  { from: 'nodejs', to: 'docker', strength: 6 },
-  { from: 'docker', to: 'aws', strength: 7 },
-  { from: 'git', to: 'docker', strength: 5 },
+  { from: 'nodejs', to: 'mongodb', strength: 8 },
+  { from: 'mongodb', to: 'firebase', strength: 7 },
+  { from: 'react', to: 'firebase', strength: 7 },
+  { from: 'git', to: 'vscode', strength: 8 },
+  { from: 'nodejs', to: 'netlify', strength: 6 },
+  { from: 'python', to: 'cpp', strength: 5 },
+  { from: 'javascript', to: 'python', strength: 6 },
 ];
 
 const SkillNode: React.FC<{
@@ -358,7 +365,7 @@ export const SkillMap: React.FC = () => {
             {/* Skill Categories */}
             <div className="space-y-3">
               <h4 className="text-sm font-semibold text-muted-foreground">Skill Categories:</h4>
-              {['Frontend', 'Backend', 'Database', 'Tools', 'DevOps', 'Cloud', 'Graphics', 'Animation'].map(category => {
+              {['Language', 'Frontend', 'Backend', 'Database', 'Tools', 'DevOps'].map(category => {
                 const categorySkills = skills.filter(s => s.category === category);
                 const avgLevel = categorySkills.reduce((sum, s) => sum + s.level, 0) / categorySkills.length;
                 

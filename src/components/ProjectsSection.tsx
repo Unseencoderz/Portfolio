@@ -116,10 +116,7 @@ export const ProjectsSection = () => {
     triggerOnce: true
   });
 
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [10, -10]));
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-10, 10]));
+  // Removed rotation effects for cleaner UI
 
   const filteredProjects = selectedCategory === "All" 
     ? projects 
@@ -137,16 +134,7 @@ export const ProjectsSection = () => {
     setCurrentIndex((prev) => (prev - 1 + filteredProjects.length) % filteredProjects.length);
   };
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
-    
-    const rect = containerRef.current.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    
-    mouseX.set((e.clientX - centerX) / rect.width);
-    mouseY.set((e.clientY - centerY) / rect.height);
-  };
+  // Removed mouse move handler for rotation effects
 
   return (
     <section id="projects" className="py-20 bg-muted/20 relative overflow-hidden">
@@ -220,11 +208,6 @@ export const ProjectsSection = () => {
         <motion.div
           ref={containerRef}
           className="relative h-[600px] perspective-1000"
-          onMouseMove={handleMouseMove}
-          onMouseLeave={() => {
-            mouseX.set(0);
-            mouseY.set(0);
-          }}
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
           transition={{ delay: 0.6, duration: 0.8 }}
@@ -242,21 +225,17 @@ export const ProjectsSection = () => {
                     key={`${project.id}-${selectedCategory}`}
                     className="absolute w-80 h-96 cursor-pointer"
                     style={{
-                      rotateX,
-                      rotateY,
                       zIndex: 3 - absOffset,
                     }}
                     initial={{ 
                       x: offset * 300,
                       scale: 0.8 - absOffset * 0.1,
                       opacity: 0,
-                      rotateY: offset * 15,
                     }}
                     animate={{ 
                       x: offset * 300,
                       scale: 0.9 - absOffset * 0.1,
                       opacity: absOffset === 0 ? 1 : 0.7 - absOffset * 0.2,
-                      rotateY: offset * 15,
                     }}
                     exit={{ 
                       opacity: 0,
@@ -270,7 +249,6 @@ export const ProjectsSection = () => {
                     onClick={() => absOffset === 0 && handleProjectClick(project)}
                     whileHover={absOffset === 0 ? { 
                       scale: 0.95,
-                      rotateY: 5,
                       transition: { duration: 0.3 }
                     } : {}}
                   >

@@ -106,13 +106,13 @@ const Index = () => {
                 <div className="space-y-2">
                   <p className="text-muted-foreground">
                     <a 
-                      href="mailto:sahil@sahilgautam.dev" 
+                      href="mailto:sahilgautam0097@gmail.com" 
                       className="hover:text-primary transition-colors duration-300"
                     >
-                      sahil@sahilgautam.dev
+                      sahilgautam0097@gmail.com
                     </a>
                   </p>
-                  <p className="text-muted-foreground">Available Worldwide</p>
+                  <p className="text-muted-foreground">Kanpur, India</p>
                 </div>
               </div>
             </div>
@@ -155,7 +155,7 @@ const Index = () => {
                   </a>
                   
                   <a
-                    href="mailto:sahil@sahilgautam.dev"
+                    href="mailto:sahilgautam0097@gmail.com"
                     className="text-muted-foreground hover:text-primary transition-colors duration-300"
                     aria-label="Email"
                   >
