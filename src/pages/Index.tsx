@@ -64,52 +64,6 @@ const Index = () => {
               <ProjectShowcaseFallback />
               
               <ProjectsSection />
-              
-              {/* Get In Touch CTA after MY Projects */}
-              <motion.section
-                className="py-16 bg-muted/10"
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-              >
-                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
-                  >
-                    <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                      <span className="bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent">
-                        Ready to Work Together?
-                      </span>
-                    </h2>
-                    <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-                      I'm always interested in new opportunities and exciting projects. 
-                      Let's discuss how we can bring your ideas to life!
-                    </p>
-                    <motion.div
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <Button 
-                        size="lg" 
-                        className="text-lg px-8 py-6 bg-primary hover:bg-primary/90 text-primary-foreground"
-                        onClick={() => {
-                          const contactSection = document.querySelector('#contact');
-                          if (contactSection) {
-                            contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                          }
-                        }}
-                      >
-                        Get In Touch
-                      </Button>
-                    </motion.div>
-                  </motion.div>
-                </div>
-              </motion.section>
-              
               <ContactSection />
             </main>
             

@@ -192,7 +192,7 @@ export const HeroSection = () => {
         >
           {/* Avatar */}
           <motion.div
-            className="mb-8"
+            className="mb-12 mt-8"
             initial={{ opacity: 0, scale: 0.5, y: -50 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 1, ease: "easeOut" }}
@@ -200,10 +200,10 @@ export const HeroSection = () => {
             <div className="relative mx-auto w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64">
               {/* Avatar Container with Glassmorphism */}
               <motion.div
-                className="relative w-full h-full rounded-full p-1 bg-gradient-to-r from-primary/50 via-blue-500/50 to-purple-500/50 backdrop-blur-sm"
+                className="relative w-full h-full rounded-full p-3 bg-gradient-to-r from-primary/50 via-blue-500/50 to-purple-500/50 backdrop-blur-sm"
                 whileHover={{ scale: 1.05 }}
               >
-                <div className="w-full h-full rounded-full bg-background/80 backdrop-blur-sm p-2 border border-white/20">
+                <div className="w-full h-full rounded-full bg-background/80 backdrop-blur-sm p-3 border border-white/20">
                   {/* Replace this img with your actual photo */}
                   <img
                     src="/sahil-avatar.svg"
@@ -302,8 +302,8 @@ export const HeroSection = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.2, duration: 0.8 }}
           >
-            Motivated software engineer dedicated to crafting creative solutions and enhancing code performance. 
-            Specializing in MERN stack development, I build scalable web applications that drive meaningful innovations.
+            🚀 Passionate developer who transforms ideas into powerful digital realities. With expertise in competitive programming and cutting-edge tech stacks, I craft high-performance applications that scale from concept to global impact. 
+            Currently building the future, one line of code at a time.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -383,24 +383,26 @@ export const HeroSection = () => {
         </motion.div>
 
         {/* Scroll Indicator */}
-        <motion.button
-          onClick={() => scrollToSection('#about')}
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-muted-foreground hover:text-foreground transition-colors duration-300 group"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.0, duration: 0.8 }}
-          whileHover={{ y: -5 }}
-        >
-          <div className="flex flex-col items-center space-y-2">
-            <span className="text-sm font-medium">Discover More</span>
-            <motion.div
-              animate={{ y: [0, 5, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <ArrowDown className="w-5 h-5 group-hover:text-primary transition-colors" />
-            </motion.div>
-          </div>
-        </motion.button>
+        <div className="flex justify-center w-full">
+          <motion.button
+            onClick={() => scrollToSection('#about')}
+            className="text-muted-foreground hover:text-foreground transition-colors duration-300 group"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 2.0, duration: 0.8 }}
+            whileHover={{ y: -5 }}
+          >
+            <div className="flex flex-col items-center space-y-2">
+              <span className="text-sm font-medium">Discover More</span>
+              <motion.div
+                animate={{ y: [0, 5, 0] }}
+                transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <ArrowDown className="w-5 h-5 group-hover:text-primary transition-colors" />
+              </motion.div>
+            </div>
+          </motion.button>
+        </div>
       </div>
 
       {/* Bottom fade overlay */}

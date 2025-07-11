@@ -8,102 +8,83 @@ import Tilt from 'react-parallax-tilt';
 const projects = [
   {
     id: 1,
-    title: "AI-Powered E-Commerce Platform",
-    description: "A cutting-edge e-commerce platform with AI-driven recommendations, real-time analytics, and seamless user experience.",
-    longDescription: "Built with Next.js, TypeScript, and TensorFlow.js, this platform revolutionizes online shopping with personalized AI recommendations, predictive analytics, and an intuitive interface that adapts to user behavior.",
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=500&fit=crop",
-    tech: ["Next.js", "TypeScript", "TensorFlow.js", "PostgreSQL", "Stripe"],
+    title: "ChargeEase - EV Charging Platform",
+    description: "Comprehensive web platform to locate and manage EV charging stations with real-time slot booking and availability status.",
+    longDescription: "ChargeEase revolutionizes electric vehicle charging infrastructure by providing a seamless platform for locating, booking, and managing EV charging stations. Built with the MERN stack, it features real-time availability tracking, secure payment integration, and user-friendly interface for both station owners and EV drivers.",
+    image: "https://images.unsplash.com/photo-1593941707882-a5bac6861d75?w=800&h=500&fit=crop",
+    tech: ["MERN Stack", "WebSockets", "Tailwind CSS", "Firebase"],
     category: "Full-Stack",
     status: "Live",
     year: "2024",
-    github: "https://github.com",
-    live: "https://example.com",
+    github: "https://github.com/Unseencoderz/chargeease",
+    live: "https://chargease.netlify.app/",
     featured: true,
     stats: {
-      views: "15.2K",
-      stars: "342",
-      users: "2.1K"
+      views: "8.5K",
+      stars: "67",
+      users: "1.2K"
     }
   },
   {
     id: 2,
-    title: "3D Portfolio Showcase",
-    description: "An immersive 3D portfolio website featuring WebGL animations, particle systems, and interactive storytelling.",
-    longDescription: "Created using Three.js and React Three Fiber, this portfolio pushes the boundaries of web experiences with real-time 3D rendering, physics simulations, and dynamic lighting effects.",
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&h=500&fit=crop",
-    tech: ["React", "Three.js", "WebGL", "GLSL", "Blender"],
-    category: "Frontend",
+    title: "Realtime Multiplayer Game",
+    description: "4-in-a-row online game with real-time multiplayer functionality and integrated chat system for seamless gaming experience.",
+    longDescription: "An engaging multiplayer gaming platform featuring the classic 4-in-a-row game with real-time synchronization. Players can compete online with integrated chat functionality, making gaming social and interactive. Built with modern web technologies for smooth, lag-free gameplay.",
+    image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&h=500&fit=crop",
+    tech: ["React", "Node.js", "Socket.io", "MongoDB"],
+    category: "Full-Stack",
     status: "Live",
     year: "2024",
-    github: "https://github.com",
-    live: "https://example.com",
+    github: "https://github.com/Unseencoderz/Gaming-website",
+    live: "https://keen-hummingbird-2290d8.netlify.app/",
     featured: true,
     stats: {
-      views: "8.7K",
-      stars: "156",
+      views: "6.3K",
+      stars: "45",
       users: "890"
     }
   },
   {
     id: 3,
-    title: "Real-Time Chat Application",
-    description: "A modern chat platform with end-to-end encryption, voice/video calls, and advanced collaboration features.",
-    longDescription: "Developed with React, Node.js, and WebRTC, this application provides secure communication with features like file sharing, screen sharing, and integration with popular productivity tools.",
-    image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=800&h=500&fit=crop",
-    tech: ["React", "Node.js", "Socket.io", "WebRTC", "MongoDB"],
+    title: "DevStream - Dev Project Showcase",
+    description: "Collaborative platform for developers to showcase projects, connect via real-time chat, and receive feedback from the community.",
+    longDescription: "DevStream creates a vibrant ecosystem where developers can showcase their projects, collaborate in real-time, and build meaningful connections. With integrated chat functionality and project feedback systems, it serves as a comprehensive platform for the developer community to grow and learn together.",
+    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=500&fit=crop",
+    tech: ["MERN Stack", "Socket.io", "Firebase"],
     category: "Full-Stack",
-    status: "In Development",
+    status: "Live",
     year: "2024",
-    github: "https://github.com",
-    live: null,
+    github: "https://github.com/Unseencoderz/devstream",
+    live: "https://devstream.lovable.app/",
     featured: false,
     stats: {
-      views: "5.3K",
-      stars: "89",
-      users: "450"
+      views: "4.7K",
+      stars: "38",
+      users: "650"
     }
   },
   {
     id: 4,
-    title: "Machine Learning Dashboard",
-    description: "An interactive dashboard for data visualization and machine learning model performance tracking.",
-    longDescription: "Built with Python, FastAPI, and React, this dashboard provides real-time insights into ML model performance with beautiful visualizations and predictive analytics capabilities.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=500&fit=crop",
-    tech: ["Python", "FastAPI", "React", "D3.js", "TensorFlow"],
-    category: "Data Science",
-    status: "Live",
-    year: "2023",
-    github: "https://github.com",
-    live: "https://example.com",
-    featured: false,
-    stats: {
-      views: "12.1K",
-      stars: "267",
-      users: "1.5K"
-    }
-  },
-  {
-    id: 5,
-    title: "Mobile Fitness Tracker",
-    description: "A comprehensive fitness tracking app with AI-powered workout recommendations and social features.",
-    longDescription: "Developed using React Native and Firebase, this app combines fitness tracking with social networking, offering personalized workout plans powered by machine learning algorithms.",
-    image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=500&fit=crop",
-    tech: ["React Native", "Firebase", "TensorFlow", "Redux", "Expo"],
+    title: "Study Companion",
+    description: "Cross-platform study management app with schedule synchronization, progress tracking, and smart reminders for students.",
+    longDescription: "A comprehensive study management solution that helps students organize their academic life efficiently. Features include cross-platform synchronization, intelligent progress tracking, smart reminders, and personalized study schedules. Perfect for students looking to optimize their learning experience.",
+    image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&h=500&fit=crop",
+    tech: ["React", "MongoDB", "Kotlin", "Firebase"],
     category: "Mobile",
     status: "Live",
     year: "2023",
-    github: "https://github.com",
-    live: "https://example.com",
-    featured: true,
+    github: "https://github.com/Unseencoderz/Study-Companion",
+    live: "https://cse-aktu-exam.netlify.app/",
+    featured: false,
     stats: {
-      views: "9.8K",
-      stars: "203",
-      users: "3.2K"
+      views: "5.9K",
+      stars: "52",
+      users: "1.1K"
     }
   }
 ];
 
-const categories = ["All", "Full-Stack", "Frontend", "Mobile", "Data Science"];
+const categories = ["All", "Full-Stack", "Mobile"];
 
 export const ProjectsSection = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
