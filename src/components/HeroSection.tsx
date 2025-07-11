@@ -190,15 +190,70 @@ export const HeroSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
         >
+          {/* Avatar */}
+          <motion.div
+            className="mb-8"
+            initial={{ opacity: 0, scale: 0.5, y: -50 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 1, ease: "easeOut" }}
+          >
+            <div className="relative mx-auto w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64">
+              {/* Avatar Container with Glassmorphism */}
+              <motion.div
+                className="relative w-full h-full rounded-full p-1 bg-gradient-to-r from-primary/50 via-blue-500/50 to-purple-500/50 backdrop-blur-sm"
+                animate={{
+                  rotate: [0, 360],
+                }}
+                transition={{
+                  duration: 20,
+                  repeat: Infinity,
+                  ease: "linear"
+                }}
+                whileHover={{ scale: 1.05 }}
+              >
+                <div className="w-full h-full rounded-full bg-background/80 backdrop-blur-sm p-2 border border-white/20">
+                  {/* Replace this img with your actual photo */}
+                  <img
+                    src="/sahil-avatar.svg"
+                    alt="Sahil Gautam"
+                    className="w-full h-full rounded-full object-cover"
+                  />
+                </div>
+              </motion.div>
+              
+              {/* Floating particles around avatar */}
+              {[...Array(6)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  className="absolute w-2 h-2 bg-primary/60 rounded-full"
+                  style={{
+                    left: `${20 + (i * 60) % 80}%`,
+                    top: `${20 + (i * 40) % 60}%`,
+                  }}
+                  animate={{
+                    scale: [0.5, 1, 0.5],
+                    opacity: [0.3, 1, 0.3],
+                    rotate: [0, 180, 360],
+                  }}
+                  transition={{
+                    duration: 3 + i * 0.5,
+                    repeat: Infinity,
+                    delay: i * 0.5,
+                  }}
+                />
+              ))}
+            </div>
+          </motion.div>
+
           {/* Greeting */}
           <motion.div
             className="mb-6"
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
+            transition={{ delay: 0.5, duration: 0.8 }}
           >
-            <span className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium backdrop-blur-sm">
-              👋 Hello, I'm
+            <span className="inline-block px-6 py-3 rounded-full bg-primary/10 border border-primary/20 text-primary text-lg font-medium backdrop-blur-sm">
+              ✨ Welcome I am
             </span>
           </motion.div>
 
@@ -207,10 +262,10 @@ export const HeroSection = () => {
             className="text-6xl sm:text-7xl lg:text-8xl font-bold mb-8 relative"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.5, duration: 1, ease: "easeOut" }}
+            transition={{ delay: 0.7, duration: 1, ease: "easeOut" }}
           >
             <span className="bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent leading-tight block">
-              Alex Chen
+              Sahil Gautam
             </span>
             
             {/* Glowing effect */}
@@ -233,7 +288,7 @@ export const HeroSection = () => {
             className="h-20 flex items-center justify-center mb-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.8, duration: 0.8 }}
+            transition={{ delay: 1.0, duration: 0.8 }}
           >
             <div className="text-2xl sm:text-3xl lg:text-4xl font-light text-muted-foreground">
               <span className="text-foreground">I'm a </span>
@@ -253,7 +308,7 @@ export const HeroSection = () => {
             className="text-lg sm:text-xl text-muted-foreground mb-12 max-w-3xl mx-auto leading-relaxed"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1, duration: 0.8 }}
+            transition={{ delay: 1.2, duration: 0.8 }}
           >
             I craft beautiful, interactive digital experiences that bridge the gap between design and technology. 
             From sleek web applications to immersive 3D experiences, I bring ideas to life with code and creativity.
@@ -264,7 +319,7 @@ export const HeroSection = () => {
             className="flex flex-col sm:flex-row gap-4 justify-center mb-16"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.2, duration: 0.8 }}
+            transition={{ delay: 1.4, duration: 0.8 }}
           >
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <Button 
@@ -305,12 +360,12 @@ export const HeroSection = () => {
             className="flex justify-center space-x-6 mb-16"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.4, duration: 0.8 }}
+            transition={{ delay: 1.6, duration: 0.8 }}
           >
             {[
-              { icon: Github, href: 'https://github.com', label: 'GitHub', color: 'hover:text-gray-400' },
-              { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn', color: 'hover:text-blue-400' },
-              { icon: Mail, href: 'mailto:hello@alexchen.dev', label: 'Email', color: 'hover:text-green-400' },
+              { icon: Github, href: 'https://github.com/sahilgautam', label: 'GitHub', color: 'hover:text-gray-400' },
+              { icon: Linkedin, href: 'https://linkedin.com/in/sahilgautam', label: 'LinkedIn', color: 'hover:text-blue-400' },
+              { icon: Mail, href: 'mailto:sahil@sahilgautam.dev', label: 'Email', color: 'hover:text-green-400' },
             ].map(({ icon: Icon, href, label, color }, index) => (
               <motion.a
                 key={label}
@@ -324,9 +379,9 @@ export const HeroSection = () => {
                   y: -5 
                 }}
                 whileTap={{ scale: 0.95 }}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.5 + index * 0.1 }}
+                                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 1.7 + index * 0.1 }}
                 aria-label={label}
               >
                 <Icon className="w-5 h-5" />
@@ -341,7 +396,7 @@ export const HeroSection = () => {
           className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-muted-foreground hover:text-foreground transition-colors duration-300 group"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.8, duration: 0.8 }}
+          transition={{ delay: 2.0, duration: 0.8 }}
           whileHover={{ y: -5 }}
         >
           <div className="flex flex-col items-center space-y-2">
