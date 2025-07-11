@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import { Navigation } from '@/components/Navigation';
 import { HeroSection } from '@/components/HeroSection';
@@ -8,30 +8,47 @@ import { ProjectsSection } from '@/components/ProjectsSection';
 import { ContactSection } from '@/components/ContactSection';
 import { CustomCursor } from '@/components/CustomCursor';
 import { EasterEgg } from '@/components/EasterEgg';
+import { Preloader } from '@/components/Preloader';
+import { ThreeDShowcase } from '@/components/ThreeDShowcase';
+import { SkillMap } from '@/components/SkillMap';
 
 const Index = () => {
+  const [isLoading, setIsLoading] = useState(true);
+
+  const handleLoadingComplete = () => {
+    setIsLoading(false);
+  };
+
   return (
     <ThemeProvider>
       <div className="min-h-screen relative overflow-x-hidden">
-        {/* Custom Cursor */}
-        <CustomCursor />
+        {/* Preloader */}
+        {isLoading && <Preloader onLoadingComplete={handleLoadingComplete} />}
         
-        {/* Easter Egg */}
-        <EasterEgg />
-        
-        {/* Navigation */}
-        <Navigation />
-        
-        {/* Main Content */}
-        <main className="relative">
-          <HeroSection />
-          <AboutSection />
-          <ProjectsSection />
-          <ContactSection />
-        </main>
-        
-        {/* Footer */}
-        <footer className="relative py-12 bg-gradient-to-t from-muted/50 to-background border-t border-border/20">
+        {/* Main Site Content */}
+        {!isLoading && (
+          <>
+            {/* Custom Cursor */}
+            <CustomCursor />
+            
+            {/* Easter Egg */}
+            <EasterEgg />
+            
+            {/* Navigation */}
+            <Navigation />
+            
+                        {/* Main Content */}
+            <main className="relative">
+              <HeroSection />
+              <AboutSection />
+              <SkillMap />
+              <ThreeDShowcase />
+              <ProjectsSection />
+              <ContactSection />
+            </main>
+            
+            {/* Footer */}
+            <footer className="relative py-12 bg-gradient-to-t from-muted/50 to-background border-t border-border/20">
           <div className="absolute inset-0 opacity-30">
             <div className="absolute top-0 left-1/4 w-64 h-64 bg-primary/10 rounded-full blur-3xl" />
             <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl" />
@@ -41,7 +58,7 @@ const Index = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
               {/* Brand */}
               <div className="text-center md:text-left">
-                <h3 className="text-2xl font-bold gradient-text mb-4">Alex Chen</h3>
+                <h3 className="text-2xl font-bold gradient-text mb-4">Sahil Gautam</h3>
                 <p className="text-muted-foreground leading-relaxed">
                   Creating beautiful, functional, and innovative digital experiences 
                   that push the boundaries of what's possible on the web.
@@ -71,13 +88,13 @@ const Index = () => {
                 <div className="space-y-2">
                   <p className="text-muted-foreground">
                     <a 
-                      href="mailto:hello@alexchen.dev" 
+                      href="mailto:sahil@sahilgautam.dev" 
                       className="hover:text-primary transition-colors duration-300"
                     >
-                      hello@alexchen.dev
+                      sahil@sahilgautam.dev
                     </a>
                   </p>
-                  <p className="text-muted-foreground">San Francisco, CA</p>
+                  <p className="text-muted-foreground">Available Worldwide</p>
                 </div>
               </div>
             </div>
@@ -85,7 +102,7 @@ const Index = () => {
             {/* Bottom Bar */}
             <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-border/20">
               <div className="text-muted-foreground mb-4 md:mb-0 text-center md:text-left">
-                <p>© 2024 Alex Chen. All rights reserved.</p>
+                <p>© 2024 Sahil Gautam. All rights reserved.</p>
               </div>
               
               <div className="flex items-center space-x-6">
@@ -120,7 +137,7 @@ const Index = () => {
                   </a>
                   
                   <a
-                    href="mailto:hello@alexchen.dev"
+                    href="mailto:sahil@sahilgautam.dev"
                     className="text-muted-foreground hover:text-primary transition-colors duration-300"
                     aria-label="Email"
                   >
@@ -138,8 +155,10 @@ const Index = () => {
                 💡 Try the classic cheat code for a surprise!
               </p>
             </div>
-          </div>
-        </footer>
+                      </div>
+            </footer>
+          </>
+        )}
       </div>
     </ThemeProvider>
   );
