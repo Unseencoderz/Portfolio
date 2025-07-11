@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Text, Box, Sphere } from '@react-three/drei';
+import { OrbitControls, Text, Sphere } from '@react-three/drei';
 import { motion } from 'framer-motion';
 import { ExternalLink, Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -45,11 +45,11 @@ const projects: Project[] = [
   }
 ];
 
-const ProjectCube: React.FC<{ project: Project; position: [number, number, number]; onClick: () => void }> = ({ 
-  project, 
-  position, 
-  onClick 
-}) => {
+const ProjectCube: React.FC<{
+  project: Project;
+  position: [number, number, number];
+  onClick: () => void;
+}> = ({ project, position, onClick }) => {
   const meshRef = useRef<any>();
   const [hovered, setHovered] = useState(false);
 
@@ -57,23 +57,30 @@ const ProjectCube: React.FC<{ project: Project; position: [number, number, numbe
     if (meshRef.current) {
       meshRef.current.rotation.x = Math.sin(state.clock.elapsedTime) * 0.1;
       meshRef.current.rotation.y += 0.01;
-      meshRef.current.position.y = position[1] + Math.sin(state.clock.elapsedTime + position[0]) * 0.1;
+      meshRef.current.position.y =
+        position[1] + Math.sin(state.clock.elapsedTime + position[0]) * 0.1;
     }
   });
 
   return (
     <group position={position}>
-      <Box
+      <mesh
         ref={meshRef}
-        args={[1.5, 1.5, 1.5]}
         onClick={onClick}
-        onPointerOver={() => setHovered(true)}
-        onPointerOut={() => setHovered(false)}
+        onPointerOver={() => {
+          setHovered(true);
+          document.body.style.cursor = 'pointer';
+        }}
+        onPointerOut={() => {
+          setHovered(false);
+          document.body.style.cursor = 'default';
+        }}
         scale={hovered ? 1.1 : 1}
       >
+        <boxGeometry args={[1.5, 1.5, 1.5]} />
         <meshStandardMaterial color={project.color} wireframe={hovered} />
-      </Box>
-      
+      </mesh>
+
       <Text
         position={[0, -1.2, 0]}
         fontSize={0.2}
@@ -83,46 +90,45 @@ const ProjectCube: React.FC<{ project: Project; position: [number, number, numbe
       >
         {project.title}
       </Text>
-      
-      {/* Floating tech icons */}
-      {project.tech.slice(0, 3).map((tech, index) => (
-        <Sphere
-          key={tech}
-          args={[0.1]}
-          position={[
-            Math.cos((index * Math.PI * 2) / 3) * 2,
-            Math.sin((index * Math.PI * 2) / 3) * 2,
-            0
-          ]}
-        >
-          <meshStandardMaterial color="#ffffff" />
-        </Sphere>
-      ))}
+
+      {project.tech.slice(0, 3).map((tech, index) => {
+        const angle = (index * Math.PI * 2) / 3;
+        return (
+          <group key={tech}>
+            <Sphere
+              args={[0.1]}
+              position={[
+                Math.cos(angle) * 2,
+                Math.sin(angle) * 2 + 0.2 * Math.sin(performance.now() / 500),
+                0,
+              ]}
+            >
+              <meshStandardMaterial color="#ffffff" />
+            </Sphere>
+          </group>
+        );
+      })}
     </group>
   );
 };
 
-const Scene: React.FC<{ onProjectSelect: (project: Project) => void }> = ({ onProjectSelect }) => {
+const Scene: React.FC<{ onProjectSelect: (project: Project) => void }> = ({
+  onProjectSelect,
+}) => {
   return (
     <>
       <ambientLight intensity={0.5} />
       <pointLight position={[10, 10, 10]} />
       <pointLight position={[-10, -10, -10]} color="#8B5CF6" intensity={0.3} />
-      
       {projects.map((project, index) => (
         <ProjectCube
           key={project.id}
           project={project}
-          position={[
-            (index - 1) * 3,
-            0,
-            0
-          ]}
+          position={[(index - 1) * 3, 0, 0]}
           onClick={() => onProjectSelect(project)}
         />
       ))}
-      
-      <OrbitControls enableZoom={false} enablePan={false} />
+      <OrbitControls makeDefault enableZoom={false} enablePan={false} />
     </>
   );
 };
@@ -133,6 +139,7 @@ export const ThreeDShowcase: React.FC = () => {
   return (
     <section className="py-24 bg-gradient-to-b from-background to-muted/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
         <motion.div
           className="text-center mb-16"
           initial={{ opacity: 0, y: 30 }}
@@ -151,7 +158,7 @@ export const ThreeDShowcase: React.FC = () => {
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          {/* 3D Canvas */}
+          {/* Canvas */}
           <motion.div
             className="h-96 bg-muted/20 rounded-2xl border border-border/20 overflow-hidden"
             initial={{ opacity: 0, x: -50 }}
@@ -186,7 +193,7 @@ export const ThreeDShowcase: React.FC = () => {
                 <p className="text-muted-foreground mb-6 leading-relaxed">
                   {selectedProject.description}
                 </p>
-                
+
                 <div className="mb-6">
                   <h4 className="text-sm font-semibold text-muted-foreground mb-2">Technologies Used:</h4>
                   <div className="flex flex-wrap gap-2">
@@ -207,28 +214,13 @@ export const ThreeDShowcase: React.FC = () => {
                     className="flex-1"
                     style={{ backgroundColor: selectedProject.color }}
                   >
-                    <a
-                      href={selectedProject.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2"
-                    >
+                    <a href={selectedProject.liveUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
                       <ExternalLink className="w-4 h-4" />
                       Live Demo
                     </a>
                   </Button>
-                  
-                  <Button
-                    variant="outline"
-                    asChild
-                    className="flex-1"
-                  >
-                    <a
-                      href={selectedProject.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2"
-                    >
+                  <Button variant="outline" asChild className="flex-1">
+                    <a href={selectedProject.githubUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
                       <Github className="w-4 h-4" />
                       Source Code
                     </a>
@@ -249,7 +241,7 @@ export const ThreeDShowcase: React.FC = () => {
           </motion.div>
         </div>
 
-        {/* Instructions */}
+        {/* Instruction */}
         <motion.div
           className="text-center mt-12"
           initial={{ opacity: 0, y: 20 }}
