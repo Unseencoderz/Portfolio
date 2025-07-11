@@ -11,6 +11,8 @@ import { EasterEgg } from '@/components/EasterEgg';
 import { Preloader } from '@/components/Preloader';
 import { ThreeDShowcase } from '@/components/ThreeDShowcase';
 import { SkillMap } from '@/components/SkillMap';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { ProjectShowcaseFallback } from '@/components/ProjectShowcaseFallback';
 
 const Index = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -41,8 +43,24 @@ const Index = () => {
             <main className="relative">
               <HeroSection />
               <AboutSection />
-              <SkillMap />
-              <ThreeDShowcase />
+              
+              <ErrorBoundary
+                componentName="Skill Map"
+                fallback={
+                  <section className="py-24 bg-gradient-to-b from-muted/20 to-background">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                      <h2 className="text-4xl font-bold mb-4">Skills Overview</h2>
+                      <p className="text-muted-foreground">Interactive skill map temporarily unavailable.</p>
+                    </div>
+                  </section>
+                }
+              >
+                <SkillMap />
+              </ErrorBoundary>
+              
+              {/* Temporarily using fallback component to avoid WebGL issues */}
+              <ProjectShowcaseFallback />
+              
               <ProjectsSection />
               <ContactSection />
             </main>

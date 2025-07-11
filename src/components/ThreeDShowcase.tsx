@@ -1,9 +1,11 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, Text, Box, Sphere } from '@react-three/drei';
 import { motion } from 'framer-motion';
 import { ExternalLink, Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { shouldUse3D } from '@/lib/webgl-utils';
+import { ProjectShowcaseFallback } from './ProjectShowcaseFallback';
 
 interface Project {
   id: number;
@@ -129,6 +131,31 @@ const Scene: React.FC<{ onProjectSelect: (project: Project) => void }> = ({ onPr
 
 export const ThreeDShowcase: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [webGLSupported, setWebGLSupported] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    // Check WebGL support on mount
+    setWebGLSupported(shouldUse3D());
+  }, []);
+
+  // Show loading state while checking WebGL
+  if (webGLSupported === null) {
+    return (
+      <section className="py-24 bg-gradient-to-b from-background to-muted/20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="animate-pulse">
+            <div className="h-8 bg-muted/20 rounded w-64 mx-auto mb-4"></div>
+            <div className="h-4 bg-muted/20 rounded w-96 mx-auto"></div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // Use fallback if WebGL is not supported
+  if (!webGLSupported) {
+    return <ProjectShowcaseFallback />;
+  }
 
   return (
     <section className="py-24 bg-gradient-to-b from-background to-muted/20">
@@ -152,17 +179,32 @@ export const ThreeDShowcase: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* 3D Canvas */}
-          <motion.div
-            className="h-96 bg-muted/20 rounded-2xl border border-border/20 overflow-hidden"
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <Canvas camera={{ position: [0, 0, 8] }}>
-              <Scene onProjectSelect={setSelectedProject} />
-            </Canvas>
-          </motion.div>
+                     <motion.div
+             className="h-96 bg-muted/20 rounded-2xl border border-border/20 overflow-hidden"
+             initial={{ opacity: 0, x: -50 }}
+             whileInView={{ opacity: 1, x: 0 }}
+             viewport={{ once: true }}
+             transition={{ duration: 0.8, delay: 0.2 }}
+           >
+             <Canvas 
+               camera={{ position: [0, 0, 8] }}
+               onCreated={({ gl }) => {
+                 gl.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+               }}
+               fallback={
+                 <div className="flex items-center justify-center h-full">
+                   <div className="text-center">
+                     <div className="w-16 h-16 mx-auto mb-4 bg-muted/30 rounded-full flex items-center justify-center">
+                       <span className="text-2xl">🎮</span>
+                     </div>
+                     <p className="text-muted-foreground">3D rendering unavailable</p>
+                   </div>
+                 </div>
+               }
+             >
+               <Scene onProjectSelect={setSelectedProject} />
+             </Canvas>
+           </motion.div>
 
           {/* Project Details */}
           <motion.div
