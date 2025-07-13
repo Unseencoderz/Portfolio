@@ -23,7 +23,7 @@ const limiter = rateLimit({
 
 // CORS configuration
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:8080',
+  origin: process.env.FRONTEND_URL || 'https://portfolio-d8pm.onrender.com/',
   credentials: true,
 }));
 
