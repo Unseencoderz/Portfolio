@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Github, ExternalLink, Eye, Calendar, Code, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -81,15 +81,73 @@ const projects = [
       stars: "52",
       users: "1.1K"
     }
+  },
+  {
+    id: 5,
+    title: "Portfolio Website",
+    description: "Modern portfolio website with 3D animations, glassmorphism effects, and interactive features to showcase development skills.",
+    longDescription: "A stunning portfolio website built with React, TypeScript, and Framer Motion. Features include 3D animations, glassmorphism UI, dark/light mode, interactive skill maps, and responsive design. Showcases modern web development techniques and best practices.",
+    image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&h=500&fit=crop",
+    tech: ["React", "TypeScript", "Framer Motion", "Tailwind CSS"],
+    category: "Full-Stack",
+    status: "Live",
+    year: "2024",
+    github: "https://github.com/Unseencoderz/glitch-dream-portal",
+    live: "https://sahil-gautam-portfolio.netlify.app/",
+    featured: true,
+    stats: {
+      views: "3.2K",
+      stars: "28",
+      users: "540"
+    }
+  },
+  {
+    id: 6,
+    title: "E-Commerce Mobile App",
+    description: "Cross-platform e-commerce mobile application with payment integration, real-time notifications, and modern UI/UX design.",
+    longDescription: "A comprehensive e-commerce mobile application built with React Native. Features include product catalog, shopping cart, secure payment integration, push notifications, user authentication, and order tracking. Optimized for both iOS and Android platforms.",
+    image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&h=500&fit=crop",
+    tech: ["React Native", "Redux", "Firebase", "Stripe API"],
+    category: "Mobile",
+    status: "In Development",
+    year: "2024",
+    github: "https://github.com/Unseencoderz/ecommerce-app",
+    live: null,
+    featured: false,
+    stats: {
+      views: "2.8K",
+      stars: "35",
+      users: "420"
+    }
+  },
+  {
+    id: 7,
+    title: "AI Blog Generator",
+    description: "AI-powered blog content generator with natural language processing, SEO optimization, and automated publishing capabilities.",
+    longDescription: "An intelligent blog generation platform that uses AI to create engaging content. Features include topic suggestion, SEO optimization, content scheduling, plagiarism detection, and multi-platform publishing. Perfect for content creators and marketing teams.",
+    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=500&fit=crop",
+    tech: ["Python", "OpenAI API", "Django", "PostgreSQL"],
+    category: "AI/ML",
+    status: "Live",
+    year: "2024",
+    github: "https://github.com/Unseencoderz/ai-blog-generator",
+    live: "https://ai-blog-gen.herokuapp.com/",
+    featured: false,
+    stats: {
+      views: "4.1K",
+      stars: "43",
+      users: "680"
+    }
   }
 ];
 
-const categories = ["All", "Full-Stack", "Mobile"];
+const categories = ["All", "Full-Stack", "Mobile", "AI/ML"];
 
 export const ProjectsSection = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isAutoSliding, setIsAutoSliding] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
   
   const { ref, inView } = useInView({
@@ -97,11 +155,24 @@ export const ProjectsSection = () => {
     triggerOnce: true
   });
 
-  // Removed rotation effects for cleaner UI
-
   const filteredProjects = selectedCategory === "All" 
     ? projects 
     : projects.filter(project => project.category === selectedCategory);
+
+  // Auto-slide effect
+  useEffect(() => {
+    if (!isAutoSliding || !inView) return;
+    
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % filteredProjects.length);
+    }, 4000); // Change slide every 4 seconds
+
+    return () => clearInterval(interval);
+  }, [isAutoSliding, inView, filteredProjects.length]);
+
+  // Pause auto-slide on hover
+  const handleMouseEnter = () => setIsAutoSliding(false);
+  const handleMouseLeave = () => setIsAutoSliding(true);
 
   const handleProjectClick = (project: typeof projects[0]) => {
     setSelectedProject(project);
@@ -192,6 +263,8 @@ export const ProjectsSection = () => {
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
           transition={{ delay: 0.6, duration: 0.8 }}
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
         >
           <div className="absolute inset-0 flex items-center justify-center">
             <AnimatePresence mode="wait">
