@@ -23,7 +23,7 @@ const limiter = rateLimit({
 
 // CORS configuration
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+  origin: process.env.FRONTEND_URL || 'http://localhost:8080',
   credentials: true,
 }));
 
@@ -35,7 +35,7 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use('/api/', limiter);
 
 // Email configuration
-const transporter = nodemailer.createTransporter({
+const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
     user: process.env.EMAIL_USER || 'sahilgautam0097@gmail.com',
@@ -51,21 +51,21 @@ const validateEmail = [
     .withMessage('Name is required')
     .isLength({ min: 2, max: 50 })
     .withMessage('Name must be between 2 and 50 characters'),
-  
+
   body('email')
     .trim()
     .notEmpty()
     .withMessage('Email is required')
     .isEmail()
     .withMessage('Please provide a valid email address'),
-  
+
   body('subject')
     .trim()
     .notEmpty()
     .withMessage('Subject is required')
     .isLength({ min: 5, max: 100 })
     .withMessage('Subject must be between 5 and 100 characters'),
-  
+
   body('message')
     .trim()
     .notEmpty()
