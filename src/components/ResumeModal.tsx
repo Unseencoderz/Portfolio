@@ -98,11 +98,17 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
             {/* PDF Viewer */}
             <div className={`${isFullScreen ? 'h-[calc(100vh-80px)]' : 'h-[calc(90vh-120px)]'}`}>
-              <iframe
-                src="/resume.pdf"
-                className="w-full h-full rounded-b-2xl"
-                title="Sahil Gautam Resume"
-              />
+              <object
+  data="/resume.pdf"
+  type="application/pdf"
+  className="w-full h-full rounded-b-2xl"
+>
+  <p>
+    Your browser does not support inline PDFs. 
+    <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">Download Resume</a>
+  </p>
+</object>
+
             </div>
           </motion.div>
         </motion.div>
