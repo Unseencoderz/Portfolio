@@ -130,7 +130,7 @@ const Index = () => {
             {/* Bottom Bar */}
             <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-border/20">
               <div className="text-muted-foreground mb-4 md:mb-0 text-center md:text-left">
-                <p>© 2024 Sahil Gautam. All rights reserved.</p>
+                <p>© {new Date().getFullYear()} Sahil Gautam. All rights reserved.</p>
               </div>
               
               <div className="flex items-center space-x-6">
