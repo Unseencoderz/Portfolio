@@ -198,15 +198,11 @@ export const HeroSection = () => {
             transition={{ delay: 0.2, duration: 1, ease: "easeOut" }}
           >
             <div className="relative mx-auto w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64">
-              {/* Triangular Avatar Container with Glassmorphism */}
+              {/* Avatar Container with Glassmorphism */}
               <motion.div
-                className="relative w-full h-full"
+                className="relative w-full h-full rounded-full p-3 bg-gradient-to-r from-primary/50 via-blue-500/50 to-purple-500/50 backdrop-blur-sm"
                 whileHover={{ scale: 1.05 }}
-                style={{
-                  clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)',
-                }}
               >
-<<<<<<< HEAD
                 <div className="w-full h-full rounded-full bg-background/80 backdrop-blur-sm p-3 border border-white/20">
                   {/* Replace this img with your actual photo */}
                   <img
@@ -214,71 +210,27 @@ export const HeroSection = () => {
                     alt="Sahil Gautam"
                     className="w-full h-full rounded-full object-cover"
                   />
-=======
-                <div 
-                  className="w-full h-full bg-gradient-to-br from-primary/50 via-blue-500/50 to-purple-500/50 backdrop-blur-sm p-1"
-                  style={{
-                    clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)',
-                  }}
-                >
-                  <div 
-                    className="w-full h-full bg-background/80 backdrop-blur-sm border border-white/20 p-3 relative overflow-hidden"
-                    style={{
-                      clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)',
-                    }}
-                  >
-                    {/* Background Pattern */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-blue-500/10" />
-                    
-                    {/* Geometric Shapes */}
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="relative">
-                        {/* Main Triangle */}
-                        <div 
-                          className="w-32 h-32 bg-gradient-to-br from-primary/40 to-blue-500/40 backdrop-blur-sm border border-white/30"
-                          style={{
-                            clipPath: 'polygon(50% 10%, 10% 90%, 90% 90%)',
-                          }}
-                        />
-                        
-                        {/* Inner Triangle */}
-                        <div 
-                          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-gradient-to-br from-purple-500/50 to-cyan-500/50 backdrop-blur-sm border border-white/20"
-                          style={{
-                            clipPath: 'polygon(50% 20%, 20% 80%, 80% 80%)',
-                          }}
-                        />
-                        
-                        {/* Code Symbol */}
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-2xl font-bold text-primary">
-                          &lt;/&gt;
-                        </div>
-                      </div>
-                    </div>
-                  </div>
->>>>>>> 53861b1d848efcf3a25f7a4e6d07f235775f810e
                 </div>
               </motion.div>
               
               {/* Floating particles around avatar */}
-              {[...Array(8)].map((_, i) => (
+              {[...Array(6)].map((_, i) => (
                 <motion.div
                   key={i}
-                  className="absolute w-1 h-1 bg-primary/60"
+                  className="absolute w-2 h-2 bg-primary/60 rounded-full"
                   style={{
-                    left: `${15 + (i * 70) % 85}%`,
-                    top: `${15 + (i * 50) % 70}%`,
-                    clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)',
+                    left: `${20 + (i * 60) % 80}%`,
+                    top: `${20 + (i * 40) % 60}%`,
                   }}
                   animate={{
-                    scale: [0.5, 1.5, 0.5],
+                    scale: [0.5, 1, 0.5],
                     opacity: [0.3, 1, 0.3],
-                    rotate: [0, 360],
+                    rotate: [0, 180, 360],
                   }}
                   transition={{
-                    duration: 2 + i * 0.3,
+                    duration: 3 + i * 0.5,
                     repeat: Infinity,
-                    delay: i * 0.3,
+                    delay: i * 0.5,
                   }}
                 />
               ))}
@@ -381,7 +333,7 @@ export const HeroSection = () => {
             </motion.div>
             
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Button 
+               <Button 
                 variant="outline" 
                 size="lg"
                 className="text-lg px-8 py-6 border-border/40 hover:bg-muted/50 group"
