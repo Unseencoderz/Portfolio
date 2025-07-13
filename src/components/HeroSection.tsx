@@ -19,12 +19,12 @@ export const HeroSection = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [showResumeModal, setShowResumeModal] = useState(false);
   const { theme } = useTheme();
-  const heroRef = useRef<HTMLElement>(null);
+  const heroRef = useRef(null);
 
   // Typewriter effect for roles
   useEffect(() => {
     const currentRole = roles[currentRoleIndex];
-    let timeout: NodeJS.Timeout;
+    let timeout;
 
     if (isTyping) {
       if (displayedText.length < currentRole.length) {
@@ -52,7 +52,7 @@ export const HeroSection = () => {
 
   // Mouse tracking for parallax effects
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
+    const handleMouseMove = (e) => {
       if (heroRef.current) {
         const rect = heroRef.current.getBoundingClientRect();
         setMousePosition({
@@ -68,7 +68,7 @@ export const HeroSection = () => {
 
   // Handle escape key to close modal
   useEffect(() => {
-    const handleEscKey = (e: KeyboardEvent) => {
+    const handleEscKey = (e) => {
       if (e.key === 'Escape' && showResumeModal) {
         setShowResumeModal(false);
       }
@@ -78,7 +78,7 @@ export const HeroSection = () => {
     return () => document.removeEventListener('keydown', handleEscKey);
   }, [showResumeModal]);
 
-  const scrollToSection = (sectionId: string) => {
+  const scrollToSection = (sectionId) => {
     const element = document.querySelector(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -150,7 +150,7 @@ export const HeroSection = () => {
             {/* Modal Content */}
             <div className="p-6 overflow-y-auto max-h-[calc(90vh-120px)]">
               <div className="w-full h-96 bg-muted/30 rounded-lg border border-border/20 flex items-center justify-center">
-                {/* PDF Viewer - You can replace this with an actual PDF viewer */}
+                {/* PDF Viewer */}
                 <iframe
                   src="/resume.pdf"
                   className="w-full h-full rounded-lg"
@@ -312,7 +312,6 @@ export const HeroSection = () => {
                   whileHover={{ scale: 1.05 }}
                 >
                   <div className="w-full h-full rounded-full bg-background/80 backdrop-blur-sm p-3 border border-white/20">
-                    {/* Replace this img with your actual photo */}
                     <img
                       src="/image.jpg"
                       alt="Sahil Gautam"
