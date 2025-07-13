@@ -138,6 +138,63 @@ const projects = [
       stars: "43",
       users: "680"
     }
+  },
+  {
+    id: 8,
+    title: "Task Management App",
+    description: "Collaborative task management platform with real-time updates, team collaboration, and progress tracking features.",
+    longDescription: "A comprehensive task management solution designed for teams and individuals. Features include real-time collaboration, task assignment, progress tracking, deadline management, and team communication tools. Built with modern web technologies for seamless user experience.",
+    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=500&fit=crop",
+    tech: ["React", "Node.js", "Socket.io", "MongoDB"],
+    category: "Full-Stack",
+    status: "Live",
+    year: "2024",
+    github: "https://github.com/Unseencoderz/task-manager",
+    live: "https://task-manager-app.netlify.app/",
+    featured: true,
+    stats: {
+      views: "3.8K",
+      stars: "29",
+      users: "520"
+    }
+  },
+  {
+    id: 9,
+    title: "Weather Dashboard",
+    description: "Real-time weather application with location-based forecasts, interactive maps, and detailed meteorological data.",
+    longDescription: "A comprehensive weather dashboard that provides real-time weather information, forecasts, and interactive maps. Features include location-based weather data, hourly and daily forecasts, weather alerts, and beautiful visualizations. Perfect for weather enthusiasts and travelers.",
+    image: "https://images.unsplash.com/photo-1592210454359-9043f067919b?w=800&h=500&fit=crop",
+    tech: ["React", "TypeScript", "Weather API", "Chart.js"],
+    category: "Full-Stack",
+    status: "Live",
+    year: "2024",
+    github: "https://github.com/Unseencoderz/weather-dashboard",
+    live: "https://weather-dashboard-app.netlify.app/",
+    featured: false,
+    stats: {
+      views: "2.9K",
+      stars: "31",
+      users: "450"
+    }
+  },
+  {
+    id: 10,
+    title: "Recipe Finder",
+    description: "Smart recipe discovery app with ingredient-based search, nutritional information, and personalized recommendations.",
+    longDescription: "An intelligent recipe discovery platform that helps users find recipes based on available ingredients, dietary preferences, and nutritional requirements. Features include ingredient-based search, nutritional analysis, meal planning, and personalized recommendations based on user preferences.",
+    image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=800&h=500&fit=crop",
+    tech: ["React Native", "Firebase", "Nutrition API", "Redux"],
+    category: "Mobile",
+    status: "Live",
+    year: "2024",
+    github: "https://github.com/Unseencoderz/recipe-finder",
+    live: "https://recipe-finder-app.netlify.app/",
+    featured: false,
+    stats: {
+      views: "2.5K",
+      stars: "26",
+      users: "380"
+    }
   }
 ];
 

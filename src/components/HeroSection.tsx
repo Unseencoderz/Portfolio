@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowDown, Github, Linkedin, Mail, Download, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useTheme } from '@/contexts/ThemeContext';
+import { ResumeModal } from '@/components/ResumeModal';
 
 const roles = [
   "Software Engineer",
@@ -18,6 +19,7 @@ export const HeroSection = () => {
   const [displayedText, setDisplayedText] = useState('');
   const [isTyping, setIsTyping] = useState(true);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
   const { theme } = useTheme();
   const heroRef = useRef<HTMLElement>(null);
 
@@ -385,17 +387,7 @@ export const HeroSection = () => {
                 variant="outline" 
                 size="lg"
                 className="text-lg px-8 py-6 border-border/40 hover:bg-muted/50 group"
-                onClick={() => {
-                  // Create and download resume
-                  const resumeUrl = '/resume.pdf';
-                  const link = document.createElement('a');
-                  link.href = resumeUrl;
-                  link.download = 'Sahil_Gautam_Resume.pdf';
-                  link.target = '_blank';
-                  document.body.appendChild(link);
-                  link.click();
-                  document.body.removeChild(link);
-                }}
+                onClick={() => setIsResumeModalOpen(true)}
               >
                 <span className="flex items-center gap-2">
                   View Resume
@@ -465,6 +457,12 @@ export const HeroSection = () => {
 
       {/* Bottom fade overlay */}
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent pointer-events-none" />
+      
+      {/* Resume Modal */}
+      <ResumeModal 
+        isOpen={isResumeModalOpen} 
+        onClose={() => setIsResumeModalOpen(false)} 
+      />
     </section>
   );
 };

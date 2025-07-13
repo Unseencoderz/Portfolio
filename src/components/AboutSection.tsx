@@ -3,10 +3,10 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Code, Palette, Rocket, Users } from 'lucide-react';
 
 const stats = [
-  { icon: Code, label: 'Projects Completed', value: 50, suffix: '+' },
-  { icon: Users, label: 'Happy Clients', value: 30, suffix: '+' },
-  { icon: Palette, label: 'Design Awards', value: 8, suffix: '' },
-  { icon: Rocket, label: 'Years Experience', value: 5, suffix: '+' },
+  { icon: Code, label: 'Projects Completed', value: 8, suffix: '+' },
+  { icon: Users, label: 'Happy Clients', value: 15, suffix: '+' },
+  { icon: Palette, label: 'Design Awards', value: 3, suffix: '' },
+  { icon: Rocket, label: 'Years Experience', value: 1, suffix: '+' },
 ];
 
 export const AboutSection = () => {
@@ -47,7 +47,7 @@ export const AboutSection = () => {
             <div className="space-y-6 text-muted-foreground text-lg leading-relaxed">
               <p>
                 I'm a passionate full-stack developer with a keen eye for design and a love for creating 
-                digital experiences that make a difference. My journey in tech started over 5 years ago, 
+                digital experiences that make a difference. My journey in tech started over 1 year ago, 
                 and I've been constantly learning and evolving ever since.
               </p>
               <p>
