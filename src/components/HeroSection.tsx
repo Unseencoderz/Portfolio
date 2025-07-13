@@ -206,7 +206,7 @@ export const HeroSection = () => {
                 <div className="w-full h-full rounded-full bg-background/80 backdrop-blur-sm p-3 border border-white/20">
                   {/* Replace this img with your actual photo */}
                   <img
-                    src="/sahil-avatar.svg"
+                    src="/image.jpg"
                     alt="Sahil Gautam"
                     className="w-full h-full rounded-full object-cover"
                   />
