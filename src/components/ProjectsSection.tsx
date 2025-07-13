@@ -45,44 +45,6 @@ const projects = [
     }
   },
   {
-    id: 3,
-    title: "DevStream - Dev Project Showcase",
-    description: "Collaborative platform for developers to showcase projects, connect via real-time chat, and receive feedback from the community.",
-    longDescription: "DevStream creates a vibrant ecosystem where developers can showcase their projects, collaborate in real-time, and build meaningful connections. With integrated chat functionality and project feedback systems, it serves as a comprehensive platform for the developer community to grow and learn together.",
-    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=500&fit=crop",
-    tech: ["MERN Stack", "Socket.io", "Firebase"],
-    category: "Full-Stack",
-    status: "Live",
-    year: "2024",
-    github: "https://github.com/Unseencoderz/devstream",
-    live: "https://devstream.lovable.app/",
-    featured: false,
-    stats: {
-      views: "4.7K",
-      stars: "38",
-      users: "650"
-    }
-  },
-  {
-    id: 4,
-    title: "Study Companion",
-    description: "Cross-platform study management app with schedule synchronization, progress tracking, and smart reminders for students.",
-    longDescription: "A comprehensive study management solution that helps students organize their academic life efficiently. Features include cross-platform synchronization, intelligent progress tracking, smart reminders, and personalized study schedules. Perfect for students looking to optimize their learning experience.",
-    image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&h=500&fit=crop",
-    tech: ["React", "MongoDB", "Kotlin", "Firebase"],
-    category: "Mobile",
-    status: "Live",
-    year: "2023",
-    github: "https://github.com/Unseencoderz/Study-Companion",
-    live: "https://cse-aktu-exam.netlify.app/",
-    featured: false,
-    stats: {
-      views: "5.9K",
-      stars: "52",
-      users: "1.1K"
-    }
-  },
-  {
     id: 5,
     title: "Portfolio Website",
     description: "Modern portfolio website with 3D animations, glassmorphism effects, and interactive features to showcase development skills.",
@@ -102,44 +64,6 @@ const projects = [
     }
   },
   {
-    id: 6,
-    title: "E-Commerce Mobile App",
-    description: "Cross-platform e-commerce mobile application with payment integration, real-time notifications, and modern UI/UX design.",
-    longDescription: "A comprehensive e-commerce mobile application built with React Native. Features include product catalog, shopping cart, secure payment integration, push notifications, user authentication, and order tracking. Optimized for both iOS and Android platforms.",
-    image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&h=500&fit=crop",
-    tech: ["React Native", "Redux", "Firebase", "Stripe API"],
-    category: "Mobile",
-    status: "In Development",
-    year: "2024",
-    github: "https://github.com/Unseencoderz/ecommerce-app",
-    live: null,
-    featured: false,
-    stats: {
-      views: "2.8K",
-      stars: "35",
-      users: "420"
-    }
-  },
-  {
-    id: 7,
-    title: "AI Blog Generator",
-    description: "AI-powered blog content generator with natural language processing, SEO optimization, and automated publishing capabilities.",
-    longDescription: "An intelligent blog generation platform that uses AI to create engaging content. Features include topic suggestion, SEO optimization, content scheduling, plagiarism detection, and multi-platform publishing. Perfect for content creators and marketing teams.",
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=500&fit=crop",
-    tech: ["Python", "OpenAI API", "Django", "PostgreSQL"],
-    category: "AI/ML",
-    status: "Live",
-    year: "2024",
-    github: "https://github.com/Unseencoderz/ai-blog-generator",
-    live: "https://ai-blog-gen.herokuapp.com/",
-    featured: false,
-    stats: {
-      views: "4.1K",
-      stars: "43",
-      users: "680"
-    }
-  },
-  {
     id: 8,
     title: "Task Management App",
     description: "Collaborative task management platform with real-time updates, team collaboration, and progress tracking features.",
@@ -156,44 +80,6 @@ const projects = [
       views: "3.8K",
       stars: "29",
       users: "520"
-    }
-  },
-  {
-    id: 9,
-    title: "Weather Dashboard",
-    description: "Real-time weather application with location-based forecasts, interactive maps, and detailed meteorological data.",
-    longDescription: "A comprehensive weather dashboard that provides real-time weather information, forecasts, and interactive maps. Features include location-based weather data, hourly and daily forecasts, weather alerts, and beautiful visualizations. Perfect for weather enthusiasts and travelers.",
-    image: "https://images.unsplash.com/photo-1592210454359-9043f067919b?w=800&h=500&fit=crop",
-    tech: ["React", "TypeScript", "Weather API", "Chart.js"],
-    category: "Full-Stack",
-    status: "Live",
-    year: "2024",
-    github: "https://github.com/Unseencoderz/weather-dashboard",
-    live: "https://weather-dashboard-app.netlify.app/",
-    featured: false,
-    stats: {
-      views: "2.9K",
-      stars: "31",
-      users: "450"
-    }
-  },
-  {
-    id: 10,
-    title: "Recipe Finder",
-    description: "Smart recipe discovery app with ingredient-based search, nutritional information, and personalized recommendations.",
-    longDescription: "An intelligent recipe discovery platform that helps users find recipes based on available ingredients, dietary preferences, and nutritional requirements. Features include ingredient-based search, nutritional analysis, meal planning, and personalized recommendations based on user preferences.",
-    image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=800&h=500&fit=crop",
-    tech: ["React Native", "Firebase", "Nutrition API", "Redux"],
-    category: "Mobile",
-    status: "Live",
-    year: "2024",
-    github: "https://github.com/Unseencoderz/recipe-finder",
-    live: "https://recipe-finder-app.netlify.app/",
-    featured: false,
-    stats: {
-      views: "2.5K",
-      stars: "26",
-      users: "380"
     }
   }
 ];

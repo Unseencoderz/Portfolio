@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowDown, Github, Linkedin, Mail, Download, ExternalLink, X, Eye } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useTheme } from '@/contexts/ThemeContext';
+import { ResumeModal } from './ResumeModal';
 
 const roles = [
   "Software Engineer",
@@ -95,90 +96,6 @@ export const HeroSection = () => {
     link.click();
     document.body.removeChild(link);
   };
-
-  const ResumeModal = () => (
-    <AnimatePresence>
-      {showResumeModal && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4"
-          onClick={() => setShowResumeModal(false)}
-        >
-          <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.8, opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
-            className="bg-background/95 backdrop-blur-md rounded-2xl border border-border/40 shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Header */}
-            <div className="flex items-center justify-between p-6 border-b border-border/40">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                  <Eye className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold">Resume</h3>
-                  <p className="text-sm text-muted-foreground">Sahil Gautam</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleDownloadResume}
-                  className="flex items-center gap-2"
-                >
-                  <Download className="w-4 h-4" />
-                  Download
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setShowResumeModal(false)}
-                  className="w-8 h-8 p-0"
-                >
-                  <X className="w-4 h-4" />
-                </Button>
-              </div>
-            </div>
-
-            {/* Modal Content */}
-            <div className="p-6 overflow-y-auto max-h-[calc(90vh-120px)]">
-              <div className="w-full h-96 bg-muted/30 rounded-lg border border-border/20 flex items-center justify-center">
-                {/* PDF Viewer */}
-                <iframe
-                  src="/resume.pdf"
-                  className="w-full h-full rounded-lg"
-                  title="Resume"
-                  style={{ minHeight: '600px' }}
-                />
-                
-                {/* Fallback if iframe doesn't work */}
-                <div className="text-center p-8 hidden">
-                  <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Download className="w-8 h-8 text-primary" />
-                  </div>
-                  <h4 className="text-lg font-medium mb-2">Resume Preview</h4>
-                  <p className="text-muted-foreground mb-4">
-                    Click the download button to view the full resume
-                  </p>
-                  <Button onClick={handleDownloadResume} className="flex items-center gap-2">
-                    <Download className="w-4 h-4" />
-                    Download Resume
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
 
   return (
     <>
@@ -517,7 +434,7 @@ export const HeroSection = () => {
       </section>
 
       {/* Resume Modal */}
-      <ResumeModal />
+      <ResumeModal isOpen={showResumeModal} onClose={() => setShowResumeModal(false)} />
     </>
   );
 };
