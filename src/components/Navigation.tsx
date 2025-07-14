@@ -246,7 +246,7 @@ export const Navigation = () => {
               >
                 {[
                   { icon: Github, href: 'https://github.com/Unseencoderz', label: 'GitHub' },
-                  { icon: Linkedin, href: 'https://linkedin.com/in/sahilgautam', label: 'LinkedIn' },
+                  { icon: Linkedin, href: 'https://linkedin.com/in/sahil-gautam-996155268', label: 'LinkedIn' },
                   { icon: Mail, href: 'mailto:sahilgautam0097@gmail.com', label: 'Email' },
                 ].map(({ icon: Icon, href, label }) => (
                   <motion.a

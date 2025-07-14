@@ -380,7 +380,7 @@ export const HeroSection = () => {
             >
               {[
                 { icon: Github, href: 'https://github.com/Unseencoderz', label: 'GitHub', color: 'hover:text-gray-400' },
-                { icon: Linkedin, href: 'https://linkedin.com/in/sahilgautam', label: 'LinkedIn', color: 'hover:text-blue-400' },
+                { icon: Linkedin, href: 'https://linkedin.com/in/sahil-gautam-996155268', label: 'LinkedIn', color: 'hover:text-blue-400' },
                 { icon: Mail, href: 'mailto:sahilgautam0097@gmail.com', label: 'Email', color: 'hover:text-green-400' },
               ].map(({ icon: Icon, href, label, color }, index) => (
                 <motion.a
