@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface Skill {
@@ -21,7 +21,7 @@ interface Connection {
 const skills: Skill[] = [
   // Programming Languages
   { id: 'javascript', name: 'JavaScript', level: 95, category: 'Language', x: 200, y: 150, color: '#F7DF1E', icon: '🟨' },
-  { id: 'python', name: 'Python', level: 85, category: 'Language', x: 350, y: 100, color: '#3776AB', icon: '�' },
+  { id: 'python', name: 'Python', level: 85, category: 'Language', x: 350, y: 100, color: '#3776AB', icon: '🐍' },
   { id: 'cpp', name: 'C++', level: 80, category: 'Language', x: 100, y: 200, color: '#00599C', icon: '💻' },
   { id: 'java', name: 'Java', level: 70, category: 'Language', x: 300, y: 250, color: '#ED8B00', icon: '☕' },
   
@@ -29,10 +29,10 @@ const skills: Skill[] = [
   { id: 'react', name: 'React', level: 95, category: 'Frontend', x: 500, y: 150, color: '#61DAFB', icon: '⚛️' },
   { id: 'nextjs', name: 'Next.js', level: 90, category: 'Frontend', x: 450, y: 250, color: '#000000', icon: '▲' },
   { id: 'vuejs', name: 'Vue.js', level: 85, category: 'Frontend', x: 600, y: 200, color: '#4FC08D', icon: '💚' },
-  { id: 'tailwind', name: 'Tailwind CSS', level: 92, category: 'Frontend', x: 550, y: 300, color: '#06B6D4', icon: '�' },
+  { id: 'tailwind', name: 'Tailwind CSS', level: 92, category: 'Frontend', x: 550, y: 300, color: '#06B6D4', icon: '🎨' },
   
   // Backend Technologies
-  { id: 'nodejs', name: 'Node.js', level: 90, category: 'Backend', x: 150, y: 350, color: '#339933', icon: '�' },
+  { id: 'nodejs', name: 'Node.js', level: 90, category: 'Backend', x: 150, y: 350, color: '#339933', icon: '🟢' },
   { id: 'express', name: 'Express.js', level: 85, category: 'Backend', x: 250, y: 300, color: '#000000', icon: '🚂' },
   
   // Databases
@@ -66,8 +66,8 @@ const SkillNode: React.FC<{
   isSelected: boolean;
   isConnected: boolean;
   onClick: () => void;
-}> = ({ skill, isSelected, isConnected, onClick }) => {
-  const size = 40 + (skill.level / 100) * 30;
+}> = React.memo(({ skill, isSelected, isConnected, onClick }) => {
+  const size = useMemo(() => 40 + (skill.level / 100) * 30, [skill.level]);
   
   return (
     <motion.div
@@ -85,6 +85,7 @@ const SkillNode: React.FC<{
         scale: isSelected ? 1.3 : isConnected ? 1.1 : 1,
         opacity: isSelected || isConnected ? 1 : 0.7,
       }}
+      transition={{ type: "spring", stiffness: 300, damping: 25 }}
     >
       {/* Node Circle */}
       <div
@@ -100,303 +101,340 @@ const SkillNode: React.FC<{
           boxShadow: isSelected ? `0 0 30px ${skill.color}` : undefined,
         }}
       >
-        <span className="text-white text-sm">{skill.icon}</span>
+        <span className="text-sm">{skill.icon}</span>
       </div>
-      
-      {/* Skill Name & Level */}
-      <div className="absolute -bottom-12 left-1/2 transform -translate-x-1/2 text-center min-w-max">
-        <div className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
-          {skill.name}
-        </div>
-        <div className="text-xs text-muted-foreground">
-          {skill.level}%
-        </div>
-      </div>
-      
-      {/* Progress Ring */}
-      <div className="absolute inset-0 pointer-events-none">
-        <svg className="w-full h-full transform -rotate-90">
-          <circle
-            cx="50%"
-            cy="50%"
-            r="47%"
-            fill="none"
-            stroke="rgba(255,255,255,0.2)"
-            strokeWidth="2"
-          />
-          <circle
-            cx="50%"
-            cy="50%"
-            r="47%"
-            fill="none"
-            stroke={skill.color}
-            strokeWidth="2"
-            strokeDasharray={`${(skill.level / 100) * 2 * Math.PI * (size * 0.47)} ${2 * Math.PI * (size * 0.47)}`}
-            className="transition-all duration-500"
-          />
-        </svg>
-      </div>
+
+      {/* Skill Level Ring */}
+      <svg
+        className="absolute inset-0 w-full h-full -rotate-90"
+        viewBox="0 0 100 100"
+      >
+        <circle
+          cx="50"
+          cy="50"
+          r="45"
+          fill="none"
+          stroke="rgba(255,255,255,0.1)"
+          strokeWidth="2"
+        />
+        <motion.circle
+          cx="50"
+          cy="50"
+          r="45"
+          fill="none"
+          stroke={skill.color}
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeDasharray={`${2 * Math.PI * 45}`}
+          initial={{ strokeDashoffset: 2 * Math.PI * 45 }}
+          animate={{
+            strokeDashoffset: 2 * Math.PI * 45 * (1 - skill.level / 100),
+          }}
+          transition={{ duration: 1.5, ease: "easeOut", delay: 0.2 }}
+        />
+      </svg>
+
+      {/* Tooltip */}
+      <AnimatePresence>
+        {(isSelected || isConnected) && (
+          <motion.div
+            className="absolute -top-12 left-1/2 transform -translate-x-1/2 bg-black/90 text-white px-3 py-1 rounded-lg text-sm font-medium whitespace-nowrap z-20"
+            initial={{ opacity: 0, y: 10, scale: 0.8 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.8 }}
+            transition={{ duration: 0.2 }}
+          >
+            {skill.name} - {skill.level}%
+            <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-black/90" />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
-};
+});
+
+SkillNode.displayName = 'SkillNode';
 
 const ConnectionLine: React.FC<{
-  from: Skill;
-  to: Skill;
-  strength: number;
-  isActive: boolean;
-}> = ({ from, to, strength, isActive }) => {
-  const opacity = isActive ? 0.8 : 0.3;
-  const strokeWidth = Math.max(1, strength / 2);
+  connection: Connection;
+  skills: Skill[];
+  isVisible: boolean;
+}> = React.memo(({ connection, skills, isVisible }) => {
+  const fromSkill = skills.find(s => s.id === connection.from);
+  const toSkill = skills.find(s => s.id === connection.to);
   
+  if (!fromSkill || !toSkill) return null;
+
   return (
     <motion.line
-      x1={from.x}
-      y1={from.y}
-      x2={to.x}
-      y2={to.y}
-      stroke="url(#connectionGradient)"
-      strokeWidth={strokeWidth}
-      opacity={opacity}
-      className="transition-all duration-300"
+      x1={fromSkill.x}
+      y1={fromSkill.y}
+      x2={toSkill.x}
+      y2={toSkill.y}
+      stroke="rgba(255,255,255,0.2)"
+      strokeWidth={connection.strength / 2}
+      strokeDasharray="5,5"
+      initial={{ pathLength: 0, opacity: 0 }}
       animate={{
-        opacity: isActive ? 0.8 : 0.2,
-        strokeWidth: isActive ? strokeWidth * 1.5 : strokeWidth,
+        pathLength: isVisible ? 1 : 0,
+        opacity: isVisible ? 0.6 : 0,
       }}
+      transition={{ duration: 1, ease: "easeInOut" }}
     />
   );
-};
+});
+
+ConnectionLine.displayName = 'ConnectionLine';
 
 export const SkillMap: React.FC = () => {
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
-  const [connectedSkills, setConnectedSkills] = useState<Set<string>>(new Set());
-  const svgRef = useRef<SVGSVGElement>(null);
+  const [activeCategory, setActiveCategory] = useState<string>('All');
+  const [isVisible, setIsVisible] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (selectedSkill) {
-      const connected = new Set<string>();
-      connections.forEach(conn => {
-        if (conn.from === selectedSkill) connected.add(conn.to);
-        if (conn.to === selectedSkill) connected.add(conn.from);
-      });
-      setConnectedSkills(connected);
-    } else {
-      setConnectedSkills(new Set());
-    }
+  // Memoize filtered skills for performance
+  const filteredSkills = useMemo(() => {
+    return activeCategory === 'All' 
+      ? skills 
+      : skills.filter(skill => skill.category === activeCategory);
+  }, [activeCategory]);
+
+  // Memoize connected skills for performance
+  const connectedSkills = useMemo(() => {
+    if (!selectedSkill) return new Set<string>();
+    
+    const connected = new Set<string>();
+    connections.forEach(conn => {
+      if (conn.from === selectedSkill) {
+        connected.add(conn.to);
+      } else if (conn.to === selectedSkill) {
+        connected.add(conn.from);
+      }
+    });
+    return connected;
   }, [selectedSkill]);
 
-  const handleSkillClick = (skillId: string) => {
-    setSelectedSkill(selectedSkill === skillId ? null : skillId);
-  };
+  // Memoize categories for performance
+  const categories = useMemo(() => {
+    const uniqueCategories = Array.from(new Set(skills.map(skill => skill.category)));
+    return ['All', ...uniqueCategories];
+  }, []);
 
-  const selectedSkillData = selectedSkill ? skills.find(s => s.id === selectedSkill) : null;
+  const handleSkillClick = useCallback((skillId: string) => {
+    setSelectedSkill(selectedSkill === skillId ? null : skillId);
+  }, [selectedSkill]);
+
+  const handleCategoryChange = useCallback((category: string) => {
+    setActiveCategory(category);
+    setSelectedSkill(null);
+  }, []);
+
+  // Intersection Observer for performance
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { threshold: 0.3 }
+    );
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section className="py-24 bg-gradient-to-b from-muted/20 to-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section 
+      ref={containerRef}
+      className="py-24 bg-gradient-to-b from-muted/20 to-background relative overflow-hidden"
+      id="skills"
+    >
+      {/* Background Pattern */}
+      <div className="absolute inset-0 opacity-5">
+        <div 
+          className="w-full h-full"
+          style={{
+            backgroundImage: `radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 1px, transparent 1px)`,
+            backgroundSize: '40px 40px'
+          }}
+        />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Section Header */}
         <motion.div
           className="text-center mb-16"
           initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          animate={isVisible ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
         >
-          <h2 className="text-4xl sm:text-5xl font-bold mb-6">
-            <span className="bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent">
-              Interactive Skill Map
-            </span>
+          <h2 className="text-4xl md:text-5xl font-bold mb-6">
+            <span className="gradient-text">Technical Skills</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Explore my technical skills and see how they connect. Click on any skill to see related technologies!
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+            Explore my technical expertise through this interactive skill map. 
+            Click on any skill to see related technologies and proficiency levels.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          {/* Skill Map Canvas */}
-          <div className="lg:col-span-2">
-            <motion.div
-              className="relative h-96 lg:h-[500px] bg-muted/20 rounded-2xl border border-border/20 overflow-hidden"
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+        {/* Category Filter */}
+        <motion.div
+          className="flex flex-wrap justify-center gap-3 mb-12"
+          initial={{ opacity: 0, y: 20 }}
+          animate={isVisible ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
+          {categories.map((category) => (
+            <button
+              key={category}
+              onClick={() => handleCategoryChange(category)}
+              className={`px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 ${
+                activeCategory === category
+                  ? 'bg-primary text-primary-foreground shadow-lg'
+                  : 'bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground'
+              }`}
             >
-              {/* Connection Lines */}
-              <svg
-                ref={svgRef}
-                className="absolute inset-0 w-full h-full pointer-events-none"
-                style={{ zIndex: 1 }}
-              >
-                <defs>
-                  <linearGradient id="connectionGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#8B5CF6" />
-                    <stop offset="100%" stopColor="#3B82F6" />
-                  </linearGradient>
-                </defs>
-                {connections.map((conn, index) => {
-                  const fromSkill = skills.find(s => s.id === conn.from);
-                  const toSkill = skills.find(s => s.id === conn.to);
-                  if (!fromSkill || !toSkill) return null;
-                  
-                  const isActive = selectedSkill === conn.from || 
-                                 selectedSkill === conn.to || 
-                                 (!selectedSkill && true);
-                  
-                  return (
-                    <ConnectionLine
-                      key={index}
-                      from={fromSkill}
-                      to={toSkill}
-                      strength={conn.strength}
-                      isActive={isActive}
-                    />
-                  );
-                })}
-              </svg>
+              {category}
+            </button>
+          ))}
+        </motion.div>
 
-              {/* Skill Nodes */}
-              <div className="absolute inset-0" style={{ zIndex: 2 }}>
-                {skills.map((skill) => (
+        {/* Interactive Skill Map */}
+        <motion.div
+          className="relative bg-gradient-to-br from-muted/30 to-background/50 rounded-3xl p-8 backdrop-blur-sm border border-border/20 shadow-2xl"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={isVisible ? { opacity: 1, scale: 1 } : {}}
+          transition={{ duration: 0.8, delay: 0.4 }}
+        >
+          <div className="relative w-full h-96 md:h-[500px] overflow-hidden rounded-2xl">
+            {/* Connection Lines */}
+            <svg className="absolute inset-0 w-full h-full pointer-events-none">
+              {connections.map((connection, index) => (
+                <ConnectionLine
+                  key={`${connection.from}-${connection.to}`}
+                  connection={connection}
+                  skills={filteredSkills}
+                  isVisible={
+                    isVisible &&
+                    (selectedSkill === connection.from || 
+                     selectedSkill === connection.to ||
+                     selectedSkill === null)
+                  }
+                />
+              ))}
+            </svg>
+
+            {/* Skill Nodes */}
+            <AnimatePresence mode="wait">
+              {filteredSkills.map((skill, index) => (
+                <motion.div
+                  key={skill.id}
+                  initial={{ opacity: 0, scale: 0 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0 }}
+                  transition={{ 
+                    duration: 0.4, 
+                    delay: index * 0.1,
+                    type: "spring",
+                    stiffness: 200,
+                    damping: 20
+                  }}
+                >
                   <SkillNode
-                    key={skill.id}
                     skill={skill}
                     isSelected={selectedSkill === skill.id}
                     isConnected={connectedSkills.has(skill.id)}
                     onClick={() => handleSkillClick(skill.id)}
                   />
-                ))}
-              </div>
-
-              {/* Background Grid */}
-              <div 
-                className="absolute inset-0 opacity-[0.03]"
-                style={{
-                  backgroundImage: `
-                    linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)
-                  `,
-                  backgroundSize: '20px 20px'
-                }}
-              />
-            </motion.div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
           </div>
 
-          {/* Skill Details Panel */}
-          <motion.div
-            className="space-y-6"
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-          >
-            <AnimatePresence mode="wait">
-              {selectedSkillData ? (
-                <motion.div
-                  key={selectedSkillData.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.3 }}
-                  className="p-6 bg-muted/30 rounded-2xl border border-border/20 backdrop-blur-sm"
-                >
-                  <div className="flex items-center gap-3 mb-4">
-                    <div
-                      className="w-12 h-12 rounded-full flex items-center justify-center text-xl"
-                      style={{ backgroundColor: selectedSkillData.color + '80' }}
-                    >
-                      {selectedSkillData.icon}
+          {/* Selected Skill Details */}
+          <AnimatePresence>
+            {selectedSkill && (
+              <motion.div
+                className="mt-8 p-6 bg-card/80 backdrop-blur-sm rounded-2xl border border-border/20"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 20 }}
+                transition={{ duration: 0.3 }}
+              >
+                {(() => {
+                  const skill = skills.find(s => s.id === selectedSkill);
+                  if (!skill) return null;
+                  
+                  return (
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                      <div className="text-center md:text-left">
+                        <h3 className="text-2xl font-bold mb-2 flex items-center gap-2">
+                          <span className="text-3xl">{skill.icon}</span>
+                          {skill.name}
+                        </h3>
+                        <p className="text-muted-foreground">{skill.category}</p>
+                      </div>
+                      
+                      <div className="text-center">
+                        <div className="text-3xl font-bold text-primary mb-1">
+                          {skill.level}%
+                        </div>
+                        <p className="text-sm text-muted-foreground">Proficiency</p>
+                      </div>
+                      
+                      <div className="text-center md:text-right">
+                        <div className="text-lg font-semibold mb-1">
+                          {connectedSkills.size} Connected
+                        </div>
+                        <p className="text-sm text-muted-foreground">Related Skills</p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="text-xl font-bold">{selectedSkillData.name}</h3>
-                      <p className="text-sm text-muted-foreground">{selectedSkillData.category}</p>
-                    </div>
-                  </div>
+                  );
+                })()}
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-                  <div className="mb-6">
-                    <div className="flex justify-between text-sm mb-2">
-                      <span>Proficiency Level</span>
-                      <span className="font-semibold">{selectedSkillData.level}%</span>
-                    </div>
-                    <div className="w-full h-2 bg-muted/50 rounded-full overflow-hidden">
-                      <motion.div
-                        className="h-full rounded-full"
-                        style={{ backgroundColor: selectedSkillData.color }}
-                        initial={{ width: 0 }}
-                        animate={{ width: `${selectedSkillData.level}%` }}
-                        transition={{ duration: 1, ease: "easeOut" }}
-                      />
-                    </div>
-                  </div>
+          {/* Instructions */}
+          {!selectedSkill && (
+            <motion.div
+              className="text-center mt-8 text-muted-foreground"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1 }}
+            >
+              <p className="text-sm">💡 Click on any skill to explore connections and see detailed information</p>
+            </motion.div>
+          )}
+        </motion.div>
 
-                  <div>
-                    <h4 className="text-sm font-semibold mb-2">Connected Skills:</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {Array.from(connectedSkills).map(skillId => {
-                        const skill = skills.find(s => s.id === skillId);
-                        return skill ? (
-                          <span
-                            key={skillId}
-                            className="px-2 py-1 text-xs bg-primary/10 text-primary rounded-full border border-primary/20"
-                          >
-                            {skill.icon} {skill.name}
-                          </span>
-                        ) : null;
-                      })}
-                    </div>
-                  </div>
-                </motion.div>
-              ) : (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="p-6 bg-muted/20 rounded-2xl border border-border/20 text-center"
-                >
-                  <div className="w-16 h-16 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center">
-                    <span className="text-2xl">🎯</span>
-                  </div>
-                  <h3 className="text-lg font-semibold mb-2">Explore My Skills</h3>
-                  <p className="text-muted-foreground text-sm">
-                    Click on any skill node to see details and connected technologies
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            {/* Skill Categories */}
-            <div className="space-y-3">
-              <h4 className="text-sm font-semibold text-muted-foreground">Skill Categories:</h4>
-              {['Language', 'Frontend', 'Backend', 'Database', 'Tools', 'DevOps'].map(category => {
-                const categorySkills = skills.filter(s => s.category === category);
-                const avgLevel = categorySkills.reduce((sum, s) => sum + s.level, 0) / categorySkills.length;
-                
-                return (
-                  <div key={category} className="flex items-center gap-3">
-                    <span className="text-xs text-muted-foreground min-w-[80px]">{category}</span>
-                    <div className="flex-1 h-1 bg-muted/50 rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-gradient-to-r from-primary to-blue-500 rounded-full"
-                        style={{ width: `${avgLevel}%` }}
-                      />
-                    </div>
-                    <span className="text-xs text-muted-foreground">{Math.round(avgLevel)}%</span>
-                  </div>
-                );
-              })}
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Instructions */}
+        {/* Skill Categories Overview */}
         <motion.div
-          className="text-center mt-12"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.6 }}
+          className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16"
+          initial={{ opacity: 0, y: 30 }}
+          animate={isVisible ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.8 }}
         >
-          <p className="text-muted-foreground">
-            💡 Click on any skill to see its connections and proficiency level
-          </p>
+          {categories.slice(1).map((category) => {
+            const categorySkills = skills.filter(skill => skill.category === category);
+            const avgLevel = Math.round(
+              categorySkills.reduce((sum, skill) => sum + skill.level, 0) / categorySkills.length
+            );
+            
+            return (
+              <motion.div
+                key={category}
+                className="text-center p-6 bg-card/50 backdrop-blur-sm rounded-2xl border border-border/20 hover:border-primary/30 transition-all duration-300"
+                whileHover={{ y: -5, scale: 1.02 }}
+              >
+                <h3 className="text-lg font-semibold mb-2">{category}</h3>
+                <div className="text-2xl font-bold text-primary mb-1">{avgLevel}%</div>
+                <p className="text-sm text-muted-foreground">{categorySkills.length} Skills</p>
+              </motion.div>
+            );
+          })}
         </motion.div>
       </div>
     </section>

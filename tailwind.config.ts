@@ -75,20 +75,12 @@ export default {
 			},
 			keyframes: {
 				'accordion-down': {
-					from: {
-						height: '0'
-					},
-					to: {
-						height: 'var(--radix-accordion-content-height)'
-					}
+					from: { height: '0' },
+					to: { height: 'var(--radix-accordion-content-height)' }
 				},
 				'accordion-up': {
-					from: {
-						height: 'var(--radix-accordion-content-height)'
-					},
-					to: {
-						height: '0'
-					}
+					from: { height: 'var(--radix-accordion-content-height)' },
+					to: { height: '0' }
 				},
 				float: {
 					'0%, 100%': { transform: 'translateY(0px)' },
@@ -102,43 +94,17 @@ export default {
 					'0%, 100%': { backgroundPosition: '0% 50%' },
 					'50%': { backgroundPosition: '100% 50%' }
 				},
-				typewriter: {
-					'0%': { width: '0' },
-					'100%': { width: '100%' }
-				},
-				blink: {
-					'0%, 100%': { borderColor: 'transparent' },
-					'50%': { borderColor: 'hsl(var(--primary))' }
-				},
 				'slide-up': {
-					'0%': {
-						opacity: '0',
-						transform: 'translateY(30px)'
-					},
-					'100%': {
-						opacity: '1',
-						transform: 'translateY(0)'
-					}
+					'0%': { opacity: '0', transform: 'translateY(30px)' },
+					'100%': { opacity: '1', transform: 'translateY(0)' }
 				},
 				'slide-in-left': {
-					'0%': {
-						opacity: '0',
-						transform: 'translateX(-30px)'
-					},
-					'100%': {
-						opacity: '1',
-						transform: 'translateX(0)'
-					}
+					'0%': { opacity: '0', transform: 'translateX(-30px)' },
+					'100%': { opacity: '1', transform: 'translateX(0)' }
 				},
 				'scale-in': {
-					'0%': {
-						opacity: '0',
-						transform: 'scale(0.9)'
-					},
-					'100%': {
-						opacity: '1',
-						transform: 'scale(1)'
-					}
+					'0%': { opacity: '0', transform: 'scale(0.9)' },
+					'100%': { opacity: '1', transform: 'scale(1)' }
 				}
 			},
 			animation: {
@@ -147,7 +113,6 @@ export default {
 				float: 'float 6s ease-in-out infinite',
 				glow: 'glow 3s ease-in-out infinite',
 				'gradient-shift': 'gradient-shift 8s ease infinite',
-				typewriter: 'typewriter 3s steps(40, end), blink 0.75s step-end infinite',
 				'slide-up': 'slide-up 0.6s ease-out',
 				'slide-in-left': 'slide-in-left 0.6s ease-out',
 				'scale-in': 'scale-in 0.4s ease-out'
@@ -155,4 +120,38 @@ export default {
 		}
 	},
 	plugins: [require("tailwindcss-animate")],
+	// Enable CSS purging for production builds
+	future: {
+		hoverOnlyWhenSupported: true,
+	},
+	// Optimize for smaller bundle size
+	corePlugins: {
+		// Disable unused features
+		preflight: true,
+		container: true,
+		accessibility: true,
+		pointerEvents: true,
+		visibility: true,
+		position: true,
+		inset: true,
+		isolation: true,
+		zIndex: true,
+		order: true,
+		gridColumn: true,
+		gridColumnStart: true,
+		gridColumnEnd: true,
+		gridRow: true,
+		gridRowStart: true,
+		gridRowEnd: true,
+		float: false, // Disable if not used
+		clear: false, // Disable if not used
+		objectFit: true,
+		objectPosition: true,
+		overflow: true,
+		overscrollBehavior: true,
+		position: true,
+		inset: true,
+		visibility: true,
+		zIndex: true,
+	}
 } satisfies Config;

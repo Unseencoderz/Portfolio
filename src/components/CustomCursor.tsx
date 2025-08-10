@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 export const CustomCursor = () => {
@@ -13,45 +13,57 @@ export const CustomCursor = () => {
   const cursorXSpring = useSpring(cursorX, springConfig);
   const cursorYSpring = useSpring(cursorY, springConfig);
 
+  // Throttle mouse move events for better performance
+  const lastUpdateTime = useRef(0);
+  const throttleDelay = 16; // ~60fps
+
+  const updateCursor = useCallback((e: MouseEvent) => {
+    const now = Date.now();
+    if (now - lastUpdateTime.current < throttleDelay) return;
+    
+    lastUpdateTime.current = now;
+    cursorX.set(e.clientX);
+    cursorY.set(e.clientY);
+    setIsVisible(true);
+  }, [cursorX, cursorY]);
+
+  const handleMouseEnter = useCallback((e: MouseEvent) => {
+    const target = e.target as HTMLElement;
+    
+    if (target.closest('a') || target.closest('button') || target.closest('[role="button"]')) {
+      setIsHovering(true);
+      setCursorType('pointer');
+    } else if (target.closest('input') || target.closest('textarea')) {
+      setIsHovering(true);
+      setCursorType('text');
+    } else {
+      setIsHovering(false);
+      setCursorType('default');
+    }
+  }, []);
+
+  const handleMouseLeave = useCallback(() => {
+    setIsVisible(false);
+  }, []);
+
+  const handleMouseDown = useCallback(() => {
+    setCursorType('click');
+  }, []);
+
+  const handleMouseUp = useCallback(() => {
+    setCursorType(isHovering ? 'pointer' : 'default');
+  }, [isHovering]);
+
   useEffect(() => {
-    const updateCursor = (e: MouseEvent) => {
-      cursorX.set(e.clientX);
-      cursorY.set(e.clientY);
-      setIsVisible(true);
-    };
+    // Check if user prefers reduced motion
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
 
-    const handleMouseEnter = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      
-      if (target.closest('a') || target.closest('button') || target.closest('[role="button"]')) {
-        setIsHovering(true);
-        setCursorType('pointer');
-      } else if (target.closest('input') || target.closest('textarea')) {
-        setIsHovering(true);
-        setCursorType('text');
-      } else {
-        setIsHovering(false);
-        setCursorType('default');
-      }
-    };
-
-    const handleMouseLeave = () => {
-      setIsVisible(false);
-    };
-
-    const handleMouseDown = () => {
-      setCursorType('click');
-    };
-
-    const handleMouseUp = () => {
-      setCursorType(isHovering ? 'pointer' : 'default');
-    };
-
-    document.addEventListener('mousemove', updateCursor);
-    document.addEventListener('mousemove', handleMouseEnter);
-    document.addEventListener('mouseleave', handleMouseLeave);
-    document.addEventListener('mousedown', handleMouseDown);
-    document.addEventListener('mouseup', handleMouseUp);
+    document.addEventListener('mousemove', updateCursor, { passive: true });
+    document.addEventListener('mousemove', handleMouseEnter, { passive: true });
+    document.addEventListener('mouseleave', handleMouseLeave, { passive: true });
+    document.addEventListener('mousedown', handleMouseDown, { passive: true });
+    document.addEventListener('mouseup', handleMouseUp, { passive: true });
 
     return () => {
       document.removeEventListener('mousemove', updateCursor);
@@ -60,7 +72,15 @@ export const CustomCursor = () => {
       document.removeEventListener('mousedown', handleMouseDown);
       document.removeEventListener('mouseup', handleMouseUp);
     };
-  }, [cursorX, cursorY, isHovering]);
+  }, [updateCursor, handleMouseEnter, handleMouseLeave, handleMouseDown, handleMouseUp]);
+
+  // Don't render on mobile devices to save performance
+  useEffect(() => {
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    if (isMobile) {
+      setIsVisible(false);
+    }
+  }, []);
 
   if (!isVisible) return null;
 
