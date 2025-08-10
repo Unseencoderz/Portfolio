@@ -1,20 +1,34 @@
 
-import React, { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import { Navigation } from '@/components/Navigation';
 import { HeroSection } from '@/components/HeroSection';
 import { AboutSection } from '@/components/AboutSection';
-import { ProjectsSection } from '@/components/ProjectsSection';
 import { ContactSection } from '@/components/ContactSection';
 import { CustomCursor } from '@/components/CustomCursor';
 import { EasterEgg } from '@/components/EasterEgg';
 import { Preloader } from '@/components/Preloader';
-import { ThreeDShowcase } from '@/components/ThreeDShowcase';
-import { SkillMap } from '@/components/SkillMap';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
-import { ProjectShowcaseFallback } from '@/components/ProjectShowcaseFallback';
+
+// Lazy load heavy components for better performance
+const ProjectsSection = lazy(() => import('@/components/ProjectsSection').then(module => ({ default: module.ProjectsSection })));
+const SkillMap = lazy(() => import('@/components/SkillMap').then(module => ({ default: module.SkillMap })));
+const ThreeDShowcase = lazy(() => import('@/components/ThreeDShowcase').then(module => ({ default: module.ThreeDShowcase })));
+const ProjectShowcaseFallback = lazy(() => import('@/components/ProjectShowcaseFallback').then(module => ({ default: module.ProjectShowcaseFallback })));
+
+// Loading fallback component
+const SectionLoader = ({ title }: { title: string }) => (
+  <section className="py-24 bg-gradient-to-b from-muted/20 to-background">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="animate-pulse">
+        <div className="h-8 bg-muted/50 rounded-lg w-64 mx-auto mb-4"></div>
+        <div className="h-4 bg-muted/30 rounded w-96 mx-auto"></div>
+      </div>
+    </div>
+  </section>
+);
 
 const Index = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -41,7 +55,7 @@ const Index = () => {
             {/* Navigation */}
             <Navigation />
             
-                        {/* Main Content */}
+            {/* Main Content */}
             <main className="relative">
               <HeroSection />
               <AboutSection />
@@ -57,13 +71,19 @@ const Index = () => {
                   </section>
                 }
               >
-                <SkillMap />
+                <Suspense fallback={<SectionLoader title="Skills" />}>
+                  <SkillMap />
+                </Suspense>
               </ErrorBoundary>
               
-              {/* Temporarily using fallback component to avoid WebGL issues */}
-              <ProjectShowcaseFallback />
+              {/* Lazy load 3D showcase with fallback */}
+              <Suspense fallback={<SectionLoader title="3D Showcase" />}>
+                <ProjectShowcaseFallback />
+              </Suspense>
               
-              <ProjectsSection />
+              <Suspense fallback={<SectionLoader title="Projects" />}>
+                <ProjectsSection />
+              </Suspense>
               <ContactSection />
             </main>
             
