@@ -20,45 +20,74 @@ interface Connection {
 
 const skills: Skill[] = [
   // Programming Languages
-  { id: 'javascript', name: 'JavaScript', level: 95, category: 'Language', x: 200, y: 150, color: '#F7DF1E', icon: '🟨' },
-  { id: 'python', name: 'Python', level: 85, category: 'Language', x: 350, y: 100, color: '#3776AB', icon: '🐍' },
-  { id: 'cpp', name: 'C++', level: 80, category: 'Language', x: 100, y: 200, color: '#00599C', icon: '💻' },
-  { id: 'java', name: 'Java', level: 70, category: 'Language', x: 300, y: 250, color: '#ED8B00', icon: '☕' },
+  { id: 'javascript', name: 'JavaScript', level: 95, category: 'Language', x: 200, y: 150, color: '#F7DF1E', icon: '/logos/jsLogo.png' },
+  { id: 'python', name: 'Python', level: 85, category: 'Language', x: 350, y: 100, color: '#3776AB', icon: '/logos/pyLogo.png' },
+  { id: 'cpp', name: 'C++', level: 80, category: 'Language', x: 100, y: 200, color: '#00599C', icon: '/logos/cppLogo.png' },
+  { id: 'java', name: 'Java', level: 70, category: 'Language', x: 300, y: 250, color: '#ED8B00', icon: '/logos/javaLogo.png' },
   
   // Frontend Technologies
-  { id: 'react', name: 'React', level: 95, category: 'Frontend', x: 500, y: 150, color: '#61DAFB', icon: '⚛️' },
-  { id: 'nextjs', name: 'Next.js', level: 90, category: 'Frontend', x: 450, y: 250, color: '#000000', icon: '▲' },
-  { id: 'vuejs', name: 'Vue.js', level: 85, category: 'Frontend', x: 600, y: 200, color: '#4FC08D', icon: '💚' },
-  { id: 'tailwind', name: 'Tailwind CSS', level: 92, category: 'Frontend', x: 550, y: 300, color: '#06B6D4', icon: '🎨' },
+  { id: 'react', name: 'React', level: 95, category: 'Frontend', x: 500, y: 150, color: '#61DAFB', icon: '/logos/reactLogo.png' },
+  { id: 'nextjs', name: 'Next.js', level: 90, category: 'Frontend', x: 450, y: 250, color: '#000000', icon: '/logos/nextjsLogo.png' },
+  { id: 'vuejs', name: 'Vue.js', level: 85, category: 'Frontend', x: 600, y: 200, color: '#4FC08D', icon: '/logos/vuejsLogo.png' },
+  { id: 'tailwind', name: 'Tailwind CSS', level: 92, category: 'Frontend', x: 550, y: 300, color: '#06B6D4', icon: '/logos/tailwindcssLogo.png' },
   
   // Backend Technologies
-  { id: 'nodejs', name: 'Node.js', level: 90, category: 'Backend', x: 150, y: 350, color: '#339933', icon: '🟢' },
-  { id: 'express', name: 'Express.js', level: 85, category: 'Backend', x: 250, y: 300, color: '#000000', icon: '🚂' },
+  { id: 'nodejs', name: 'Node.js', level: 90, category: 'Backend', x: 150, y: 350, color: '#339933', icon: '/logos/jsLogo.png' },
+  { id: 'express', name: 'Express.js', level: 85, category: 'Backend', x: 250, y: 300, color: '#000000', icon: '/logos/expressLogo.png' },
   
   // Databases
-  { id: 'mongodb', name: 'MongoDB', level: 88, category: 'Database', x: 400, y: 350, color: '#47A248', icon: '🍃' },
-  { id: 'firebase', name: 'Firebase', level: 85, category: 'Database', x: 50, y: 300, color: '#FFCA28', icon: '🔥' },
+  { id: 'mongodb', name: 'MongoDB', level: 88, category: 'Database', x: 400, y: 350, color: '#47A248', icon: '/logos/mongodbLogo.png' },
+  { id: 'firebase', name: 'Firebase', level: 85, category: 'Database', x: 50, y: 300, color: '#FFCA28', icon: '/logos/firebaseLogo.png' },
   
   // Tools & DevOps
-  { id: 'git', name: 'Git', level: 95, category: 'Tools', x: 100, y: 100, color: '#F05032', icon: '📁' },
-  { id: 'vscode', name: 'VS Code', level: 95, category: 'Tools', x: 450, y: 100, color: '#007ACC', icon: '⚡' },
-  { id: 'netlify', name: 'Netlify', level: 80, category: 'DevOps', x: 350, y: 350, color: '#00C7B7', icon: '🌐' },
+  { id: 'git', name: 'Git', level: 95, category: 'Tools', x: 100, y: 100, color: '#F05032', icon: '/logos/gitLogo.png' },
+  { id: 'vscode', name: 'VS Code', level: 95, category: 'Tools', x: 450, y: 100, color: '#007ACC', icon: '/logos/vscodeLogo.png' },
+  { id: 'netlify', name: 'Netlify', level: 80, category: 'DevOps', x: 350, y: 350, color: '#00C7B7', icon: '/logos/netlifyLogo.png' },
 ];
 
 const connections: Connection[] = [
+  // Frontend Framework Connections
   { from: 'javascript', to: 'react', strength: 9 },
-  { from: 'react', to: 'nextjs', strength: 8 },
-  { from: 'react', to: 'vuejs', strength: 6 },
+  { from: 'react', to: 'nextjs', strength: 9 },
   { from: 'react', to: 'tailwind', strength: 8 },
+  { from: 'javascript', to: 'vuejs', strength: 7 },
+  { from: 'vuejs', to: 'tailwind', strength: 6 },
+  
+  // Backend & Full-Stack Connections
   { from: 'javascript', to: 'nodejs', strength: 9 },
   { from: 'nodejs', to: 'express', strength: 9 },
+  { from: 'react', to: 'nodejs', strength: 8 },
+  { from: 'nextjs', to: 'nodejs', strength: 8 },
+  
+  // Database Connections
   { from: 'nodejs', to: 'mongodb', strength: 8 },
-  { from: 'mongodb', to: 'firebase', strength: 7 },
+  { from: 'express', to: 'mongodb', strength: 8 },
   { from: 'react', to: 'firebase', strength: 7 },
-  { from: 'git', to: 'vscode', strength: 8 },
-  { from: 'nodejs', to: 'netlify', strength: 6 },
-  { from: 'python', to: 'cpp', strength: 5 },
+  { from: 'nextjs', to: 'firebase', strength: 7 },
+  { from: 'mongodb', to: 'firebase', strength: 6 },
+  
+  // Development Tools
+  { from: 'git', to: 'vscode', strength: 9 },
+  { from: 'javascript', to: 'vscode', strength: 8 },
+  { from: 'react', to: 'vscode', strength: 8 },
+  { from: 'nodejs', to: 'vscode', strength: 7 },
+  
+  // Deployment & DevOps
+  { from: 'react', to: 'netlify', strength: 8 },
+  { from: 'nextjs', to: 'netlify', strength: 8 },
+  { from: 'nodejs', to: 'netlify', strength: 7 },
+  { from: 'git', to: 'netlify', strength: 7 },
+  
+  // Programming Language Connections
   { from: 'javascript', to: 'python', strength: 6 },
+  { from: 'python', to: 'cpp', strength: 5 },
+  { from: 'java', to: 'cpp', strength: 6 },
+  { from: 'javascript', to: 'java', strength: 5 },
+  
+  // Cross-Platform Connections
+  { from: 'react', to: 'mongodb', strength: 6 },
+  { from: 'tailwind', to: 'nextjs', strength: 7 },
+  { from: 'express', to: 'react', strength: 7 },
 ];
 
 const SkillNode: React.FC<{
@@ -89,7 +118,7 @@ const SkillNode: React.FC<{
     >
       {/* Node Circle */}
       <div
-        className={`w-full h-full rounded-full border-2 flex items-center justify-center text-lg font-bold backdrop-blur-sm transition-all duration-300 ${
+        className={`w-full h-full rounded-full border-2 flex items-center justify-center backdrop-blur-sm transition-all duration-300 ${
           isSelected
             ? 'border-white shadow-xl shadow-primary/50'
             : isConnected
@@ -101,7 +130,22 @@ const SkillNode: React.FC<{
           boxShadow: isSelected ? `0 0 30px ${skill.color}` : undefined,
         }}
       >
-        <span className="text-sm">{skill.icon}</span>
+        <div className="relative w-6 h-6 flex items-center justify-center">
+          <div 
+            className="absolute inset-0 rounded-full"
+            style={{
+              backgroundColor: 'rgba(255, 255, 255, 0.9)',
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.2)'
+            }}
+          />
+          <img
+            src={skill.icon}
+            alt={skill.name}
+            className="relative w-5 h-5 object-contain z-10"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
       </div>
 
       {/* Skill Level Ring */}
@@ -165,21 +209,35 @@ const ConnectionLine: React.FC<{
   
   if (!fromSkill || !toSkill) return null;
 
+  // Color coding based on connection strength
+  const getConnectionColor = (strength: number) => {
+    if (strength >= 8) return "rgba(34, 197, 94, 0.6)"; // Green for strong connections
+    if (strength >= 6) return "rgba(59, 130, 246, 0.6)"; // Blue for medium connections
+    if (strength >= 4) return "rgba(251, 191, 36, 0.6)"; // Yellow for weak connections
+    return "rgba(255, 255, 255, 0.3)"; // White for very weak connections
+  };
+
   return (
     <motion.line
       x1={fromSkill.x}
       y1={fromSkill.y}
       x2={toSkill.x}
       y2={toSkill.y}
-      stroke="rgba(255,255,255,0.2)"
-      strokeWidth={connection.strength / 2}
-      strokeDasharray="5,5"
+      stroke={getConnectionColor(connection.strength)}
+      strokeWidth={Math.max(2, connection.strength / 2.5)}
+      strokeDasharray={connection.strength >= 7 ? "0" : "6,3"}
+      strokeLinecap="round"
+      filter="drop-shadow(0 0 3px rgba(255,255,255,0.4))"
       initial={{ pathLength: 0, opacity: 0 }}
       animate={{
         pathLength: isVisible ? 1 : 0,
-        opacity: isVisible ? 0.6 : 0,
+        opacity: isVisible ? 0.9 : 0,
       }}
-      transition={{ duration: 1, ease: "easeInOut" }}
+      transition={{ 
+        duration: 1.5, 
+        ease: "easeInOut",
+        delay: connection.strength * 0.03
+      }}
     />
   );
 });
@@ -371,7 +429,22 @@ export const SkillMap: React.FC = () => {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                       <div className="text-center md:text-left">
                         <h3 className="text-2xl font-bold mb-2 flex items-center gap-2">
-                          <span className="text-3xl">{skill.icon}</span>
+                          <div className="relative w-8 h-8 flex items-center justify-center">
+                            <div 
+                              className="absolute inset-0 rounded-full"
+                              style={{
+                                backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.2)'
+                              }}
+                            />
+                            <img
+                              src={skill.icon}
+                              alt={skill.name}
+                              className="relative w-7 h-7 object-contain z-10"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </div>
                           {skill.name}
                         </h3>
                         <p className="text-muted-foreground">{skill.category}</p>
@@ -397,15 +470,35 @@ export const SkillMap: React.FC = () => {
             )}
           </AnimatePresence>
 
-          {/* Instructions */}
+          {/* Instructions and Legend */}
           {!selectedSkill && (
             <motion.div
-              className="text-center mt-8 text-muted-foreground"
+              className="text-center mt-8"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1 }}
             >
-              <p className="text-sm">💡 Click on any skill to explore connections and see detailed information</p>
+              <p className="text-sm text-muted-foreground mb-4">💡 Click on any skill to explore connections and see detailed information</p>
+              
+              {/* Connection Strength Legend */}
+              <div className="flex flex-wrap justify-center gap-4 text-xs">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-0.5 bg-green-500 rounded"></div>
+                  <span className="text-muted-foreground">Strong (8-10)</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-0.5 bg-blue-500 rounded"></div>
+                  <span className="text-muted-foreground">Medium (6-7)</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-0.5 bg-yellow-500 rounded"></div>
+                  <span className="text-muted-foreground">Weak (4-5)</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-0.5 bg-white/50 rounded"></div>
+                  <span className="text-muted-foreground">Very Weak (1-3)</span>
+                </div>
+              </div>
             </motion.div>
           )}
         </motion.div>

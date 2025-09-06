@@ -1,6 +1,6 @@
-import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { Github, ExternalLink, Eye, Calendar, Code, Users, X } from 'lucide-react';
+import React, { useState, useMemo, useCallback } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Github, ExternalLink, Eye, Users, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useInView } from 'react-intersection-observer';
 import Tilt from 'react-parallax-tilt';
@@ -250,9 +250,6 @@ ProjectCard.displayName = 'ProjectCard';
 export const ProjectsSection = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isAutoSliding, setIsAutoSliding] = useState(true);
-  const containerRef = useRef<HTMLDivElement>(null);
   
   const { ref, inView } = useInView({
     threshold: 0.1,
@@ -266,20 +263,8 @@ export const ProjectsSection = () => {
       : projects.filter(project => project.category === selectedCategory);
   }, [selectedCategory]);
 
-  // Auto-slide functionality with performance optimization
-  useEffect(() => {
-    if (!isAutoSliding || !inView) return;
-
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % filteredProjects.length);
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, [isAutoSliding, inView, filteredProjects.length]);
-
   const handleCategoryChange = useCallback((category: string) => {
     setSelectedCategory(category);
-    setCurrentIndex(0);
   }, []);
 
   const handleProjectSelect = useCallback((project: typeof projects[0]) => {
@@ -361,101 +346,6 @@ export const ProjectsSection = () => {
           ))}
         </div>
 
-        {/* Featured Projects Carousel */}
-        <motion.div
-          className="mt-16"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >
-          <h3 className="text-2xl font-bold text-center mb-8">Featured Highlights</h3>
-          
-          <div className="relative">
-            <div className="overflow-hidden rounded-2xl">
-              <motion.div
-                className="flex transition-transform duration-500 ease-in-out"
-                style={{
-                  transform: `translateX(-${currentIndex * 100}%)`,
-                }}
-                onMouseEnter={() => setIsAutoSliding(false)}
-                onMouseLeave={() => setIsAutoSliding(true)}
-              >
-                {filteredProjects.map((project) => (
-                  <div key={project.id} className="w-full flex-shrink-0">
-                    <div className="bg-card/50 backdrop-blur-sm p-8 border border-border/20 mx-2">
-                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-                        <div>
-                          <h4 className="text-2xl font-bold mb-4">{project.title}</h4>
-                          <p className="text-muted-foreground mb-6 leading-relaxed">
-                            {project.longDescription}
-                          </p>
-                          
-                          <div className="flex flex-wrap gap-2 mb-6">
-                            {project.tech.map((tech) => (
-                              <span
-                                key={tech}
-                                className="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full border border-primary/20"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                          
-                          <div className="flex gap-4">
-                            <Button
-                              onClick={() => window.open(project.github, '_blank')}
-                              variant="outline"
-                              className="flex-1"
-                            >
-                              <Github className="mr-2 h-4 w-4" />
-                              Code
-                            </Button>
-                            <Button
-                              onClick={() => window.open(project.live, '_blank')}
-                              className="flex-1"
-                            >
-                              <ExternalLink className="mr-2 h-4 w-4" />
-                              Live Demo
-                            </Button>
-                          </div>
-                        </div>
-                        
-                        <div className="relative">
-                          <div className="aspect-video rounded-xl overflow-hidden border border-border/20">
-                            <img
-                              src={project.image} // Use original image for carousel
-                              alt={project.title}
-                              className="w-full h-full object-cover"
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </motion.div>
-            </div>
-            
-            {/* Carousel Indicators */}
-            <div className="flex justify-center space-x-2 mt-6">
-              {filteredProjects.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentIndex(index)}
-                  className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                    currentIndex === index
-                      ? 'bg-primary w-8'
-                      : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
-                  }`}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
-              ))}
-            </div>
-          </div>
-        </motion.div>
       </div>
 
       {/* Project Detail Modal */}

@@ -98,7 +98,7 @@ export const HeroSection = () => {
   }, []);
 
   const handleDownloadResume = useCallback(() => {
-    const resumeUrl = '/resume.pdf';
+    const resumeUrl = 'https://drive.google.com/file/d/1-I3zY6O7ZqvsyQpCA0QTHOzlaFodQoRX/view?usp=sharing';
     const link = document.createElement('a');
     link.href = resumeUrl;
     link.download = 'Sahil_Gautam_Resume.pdf';
@@ -160,9 +160,89 @@ export const HeroSection = () => {
       <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           
+          {/* Mobile Avatar - Shows first on mobile */}
+          <motion.div
+            className="relative lg:hidden order-1"
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
+            <motion.div
+              className="relative mx-auto w-64 h-64"
+              animate={{
+                x: parallaxTransforms.avatarX,
+                y: parallaxTransforms.avatarY,
+              }}
+              transition={{ type: "spring", stiffness: 50, damping: 20 }}
+            >
+              {/* Optimized Avatar Container */}
+              <div className="relative w-full h-full">
+                {/* Background Glow Effect */}
+                <motion.div
+                  className="absolute inset-0 bg-gradient-to-r from-primary/30 to-blue-500/30 rounded-full blur-2xl"
+                  animate={{
+                    scale: [1, 1.1, 1],
+                    rotate: [0, 180, 360],
+                  }}
+                  transition={{
+                    duration: 8,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                />
+                
+                {/* Main Avatar */}
+                <motion.div
+                  className="relative w-full h-full rounded-full overflow-hidden border-4 border-primary/20 shadow-2xl"
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                >
+                  <img
+                    src="https://res.cloudinary.com/dqeyxipob/image/upload/v1757168940/image_tlflih.jpg"
+                    alt="Sahil Gautam"
+                    className="w-full h-full object-cover"
+                    loading="eager"
+                    decoding="async"
+                  />
+                  
+                  {/* Overlay Gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/20 via-transparent to-transparent" />
+                </motion.div>
+
+                {/* Floating Elements - Reduced for performance */}
+                <motion.div
+                  className="absolute -top-4 -right-4 w-8 h-8 bg-primary rounded-full shadow-lg"
+                  animate={{
+                    y: [0, -10, 0],
+                    scale: [1, 1.1, 1],
+                  }}
+                  transition={{
+                    duration: 3,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                />
+                
+                <motion.div
+                  className="absolute -bottom-4 -left-4 w-6 h-6 bg-blue-500 rounded-full shadow-lg"
+                  animate={{
+                    y: [0, 10, 0],
+                    x: [0, 5, 0],
+                  }}
+                  transition={{
+                    duration: 4,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: 1
+                  }}
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+
           {/* Left Column - Text Content */}
           <motion.div
-            className="text-left space-y-8"
+            className="text-left space-y-8 lg:order-1 order-2"
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
@@ -272,9 +352,9 @@ export const HeroSection = () => {
             </motion.div>
           </motion.div>
 
-          {/* Right Column - Avatar/Image */}
+          {/* Right Column - Avatar/Image (Desktop Only) */}
           <motion.div
-            className="relative"
+            className="relative hidden lg:block"
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
@@ -310,7 +390,7 @@ export const HeroSection = () => {
                   transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 >
                   <img
-                    src="/image.jpg"
+                    src="https://res.cloudinary.com/dqeyxipob/image/upload/v1757168940/image_tlflih.jpg"
                     alt="Sahil Gautam"
                     className="w-full h-full object-cover"
                     loading="eager" // Load immediately for hero image

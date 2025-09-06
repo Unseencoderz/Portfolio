@@ -12,7 +12,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
   const [isFullScreen, setIsFullScreen] = useState(false);
 
   const handleDownload = () => {
-    const resumeUrl = '/resume.pdf';
+    const resumeUrl = 'https://drive.google.com/file/d/1-I3zY6O7ZqvsyQpCA0QTHOzlaFodQoRX/view?usp=sharing';
     const link = document.createElement('a');
     link.href = resumeUrl;
     link.download = 'Sahil_Gautam_Resume.pdf';
@@ -23,7 +23,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
   };
 
   const handleOpenInNewTab = () => {
-    window.open('/resume.pdf', '_blank');
+    window.open('https://drive.google.com/file/d/1-I3zY6O7ZqvsyQpCA0QTHOzlaFodQoRX/view?usp=sharing', '_blank');
   };
 
   return (
@@ -99,13 +99,13 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             {/* PDF Viewer */}
             <div className={`${isFullScreen ? 'h-[calc(100vh-80px)]' : 'h-[calc(90vh-120px)]'}`}>
               <object
-  data="/resume.pdf"
+  data="https://drive.google.com/file/d/1-I3zY6O7ZqvsyQpCA0QTHOzlaFodQoRX/view?usp=sharing"
   type="application/pdf"
   className="w-full h-full rounded-b-2xl"
 >
   <p>
     Your browser does not support inline PDFs. 
-    <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">Download Resume</a>
+    <a href="https://drive.google.com/file/d/1-I3zY6O7ZqvsyQpCA0QTHOzlaFodQoRX/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download Resume</a>
   </p>
 </object>
 

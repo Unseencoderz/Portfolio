@@ -9,8 +9,8 @@ const STATIC_ASSETS = [
   '/index.html',
   '/manifest.json',
   '/favicon.svg',
-  '/image.jpg',
-  '/resume.pdf',
+  'https://res.cloudinary.com/dqeyxipob/image/upload/v1757168940/image_tlflih.jpg',
+  'https://drive.google.com/file/d/1-I3zY6O7ZqvsyQpCA0QTHOzlaFodQoRX/view?usp=sharing',
   // Add critical CSS and JS files (will be updated by build process)
 ];
 
