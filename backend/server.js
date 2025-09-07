@@ -4,6 +4,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const { body, validationResult } = require('express-validator');
+const crypto = require('crypto');
 require('dotenv').config();
 
 const app = express();
@@ -174,6 +175,9 @@ app.post('/api/send-email', validateEmail, async (req, res) => {
   }
 });
 
+// Note: Cloudinary signature endpoint moved to Supabase Edge Function
+// This provides better security and authentication
+
 // Health check endpoint
 app.get('/api/health', (req, res) => {
   res.status(200).json({
@@ -191,6 +195,7 @@ app.get('/', (req, res) => {
     endpoints: {
       health: '/api/health',
       sendEmail: '/api/send-email',
+      note: 'Cloudinary signatures handled by Supabase Edge Function',
     },
   });
 });

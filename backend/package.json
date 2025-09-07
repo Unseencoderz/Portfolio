@@ -1,13 +1,16 @@
 {
   "name": "portfolio-backend",
   "version": "1.0.0",
-  "description": "Backend API for portfolio contact form",
+  "description": "Backend API for portfolio with Supabase integration",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js"
+    "dev": "nodemon server.js",
+    "build": "echo 'Backend build completed'",
+    "test:setup": "node test-setup.js"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
     "cors": "^2.8.5",
     "dotenv": "^16.6.1",
     "express": "^4.18.2",
@@ -22,8 +25,9 @@
   "keywords": [
     "nodejs",
     "express",
-    "nodemailer",
-    "api"
+    "supabase",
+    "api",
+    "portfolio"
   ],
   "author": "Sahil Gautam",
   "license": "MIT"

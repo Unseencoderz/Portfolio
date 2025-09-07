@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" sizes="16x16" href="/favicon-16x16.svg" />
+    <link rel="icon" href="/favicon.ico.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    
+    <!-- Primary Meta Tags -->
+    <title>Sahil Gautam - Creative Developer & Digital Artist</title>
+    <meta name="title" content="Sahil Gautam - Creative Developer & Digital Artist" />
+    <meta name="description" content="Interactive portfolio of Sahil Gautam - Full-stack developer specializing in React, Node.js, and 3D web experiences. Creating beautiful digital solutions with modern technologies." />
+    <meta name="author" content="Sahil Gautam" />
+    <meta name="keywords" content="Sahil Gautam, Full Stack Developer, React Developer, JavaScript, TypeScript, Node.js, Three.js, Portfolio, Web Developer" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sahilgautam.dev/" />
+    <meta property="og:title" content="Sahil Gautam - Creative Developer & Digital Artist" />
+    <meta property="og:description" content="Interactive portfolio showcasing modern web development skills, 3D experiences, and creative digital solutions." />
+    <meta property="og:image" content="https://sahilgautam.dev/sahil-avatar.svg" />
+    <meta property="og:site_name" content="Sahil Gautam Portfolio" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://sahilgautam.dev/" />
+    <meta property="twitter:title" content="Sahil Gautam - Creative Developer & Digital Artist" />
+    <meta property="twitter:description" content="Interactive portfolio showcasing modern web development skills, 3D experiences, and creative digital solutions." />
+    <meta property="twitter:image" content="https://sahilgautam.dev/sahil-avatar.svg" />
+    
+    <!-- Additional SEO Meta Tags -->
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="English" />
+    <meta name="revisit-after" content="7 days" />
+    <meta name="theme-color" content="#3B82F6" />
+    
+    <!-- Preconnect to external domains for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Performance optimizations -->
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+    <link rel="dns-prefetch" href="https://images.unsplash.com">
+    <link rel="preload" href="https://res.cloudinary.com/dqeyxipob/image/upload/v1757168940/image_tlflih.jpg" as="image" type="image/jpeg">
+    <link rel="preload" href="https://drive.google.com/file/d/1-I3zY6O7ZqvsyQpCA0QTHOzlaFodQoRX/view?usp=sharing" as="document" type="application/pdf">
+    
+    <!-- Critical CSS will be inlined by Vite -->
+    <style>
+      /* Critical above-the-fold styles */
+      body { 
+        margin: 0; 
+        font-family: system-ui, -apple-system, sans-serif;
+        overflow-x: hidden;
+      }
+      .gradient-text {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      /* Loading skeleton */
+      .loading-skeleton {
+        background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+        background-size: 200% 100%;
+        animation: loading 1.5s infinite;
+      }
+      @keyframes loading {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+    
+    <title>Sahil Gautam - Full Stack Developer | React, Node.js, MERN Stack</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Sahil Gautam - Passionate Full Stack Developer specializing in React, Node.js, and MERN Stack. Explore my portfolio of innovative web applications and competitive programming achievements.">
+    <meta name="keywords" content="Full Stack Developer, React Developer, Node.js, MERN Stack, JavaScript, TypeScript, Portfolio, Web Development">
+    <meta name="author" content="Sahil Gautam">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sahil Gautam - Full Stack Developer">
+    <meta property="og:description" content="Passionate Full Stack Developer specializing in React, Node.js, and MERN Stack. Explore my portfolio of innovative web applications.">
+    <meta property="og:image" content="https://res.cloudinary.com/dqeyxipob/image/upload/v1757168940/image_tlflih.jpg">
+    <meta property="og:url" content="https://sahil-gautam-portfolio.netlify.app/">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sahil Gautam - Full Stack Developer">
+    <meta name="twitter:description" content="Passionate Full Stack Developer specializing in React, Node.js, and MERN Stack.">
+    <meta name="twitter:image" content="https://res.cloudinary.com/dqeyxipob/image/upload/v1757168940/image_tlflih.jpg">
+    
+    <!-- Performance hints -->
+    <meta name="theme-color" content="#667eea">
+    <meta name="color-scheme" content="light dark">
+    
+    <!-- Disable automatic phone number detection -->
+    <meta name="format-detection" content="telephone=no">
+  </head>
+  <body>
+    <div id="root">
+      <!-- Loading fallback with minimal styles -->
+      <div style="
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        font-family: system-ui, sans-serif;
+      ">
+        <div style="text-align: center;">
+          <div style="
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+          "></div>
+          <h1 style="margin: 0; font-size: 24px; font-weight: 600;">Sahil Gautam</h1>
+          <p style="margin: 10px 0 0; opacity: 0.8; font-size: 16px;">Loading Portfolio...</p>
+        </div>
+      </div>
+      <style>
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+      </style>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
