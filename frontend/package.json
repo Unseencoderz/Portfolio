@@ -16,6 +16,7 @@
     "test:setup": "node test-setup.js"
   },
   "dependencies": {
+     "rollup": "^4.21.0",
     "@hookform/resolvers": "^5.2.1",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-dialog": "^1.1.15",
