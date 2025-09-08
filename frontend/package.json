@@ -14,7 +14,9 @@
     "optimize-images": "echo 'Run image optimization tools manually'",
     "audit-deps": "npm audit --audit-level=moderate",
     "test:setup": "node test-setup.js",
-    "postinstall": "npm rebuild rollup --force"
+    "postinstall": "npm rebuild rollup --force && npm rebuild @swc/core --force"
+
+    
   },
   "dependencies": {
     "rollup": "4.21.0",
