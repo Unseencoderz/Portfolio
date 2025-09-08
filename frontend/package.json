@@ -13,10 +13,11 @@
     "type-check": "tsc --noEmit",
     "optimize-images": "echo 'Run image optimization tools manually'",
     "audit-deps": "npm audit --audit-level=moderate",
-    "test:setup": "node test-setup.js"
+    "test:setup": "node test-setup.js",
+    "postinstall": "npm rebuild rollup --force"
   },
   "dependencies": {
-     "rollup": "^4.21.0",
+    "rollup": "4.21.0",
     "@hookform/resolvers": "^5.2.1",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-dialog": "^1.1.15",
