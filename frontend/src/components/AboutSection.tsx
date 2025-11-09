@@ -1,14 +1,10 @@
 
 import React, { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { Code, Palette, Rocket, Users } from 'lucide-react';
 import { useAboutSections, useStats } from '@/hooks/use-portfolio-data';
 
-const stats = [
-  { icon: Code, label: 'Projects Completed', value: 8, suffix: '+' },
-  { icon: Users, label: 'Happy Clients', value: 15, suffix: '+' },
-  { icon: Palette, label: 'Design Awards', value: 3, suffix: '' },
-  { icon: Rocket, label: 'Years Experience', value: 1, suffix: '+' },
-];
+// Note: Stats are now fetched dynamically from the database via useStats hook
 
 export const AboutSection = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -40,15 +36,19 @@ export const AboutSection = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left Column - Text Content */}
-          <div className={`space-y-8 ${isVisible ? 'animate-slide-in-left' : 'opacity-0'}`}>
+          <motion.div 
+            className="space-y-8"
+            initial={{ opacity: 0, x: -50 }}
+            animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+          >
             <div>
               <h2 className="text-4xl lg:text-5xl font-bold mb-6">
-                About{' '}
-                <span className="gradient-text">Me</span>
+                About <span className="gradient-text">Me</span>
               </h2>
-              <div className="w-20 h-1 gradient-bg rounded-full mb-8"></div>
+              <div className="w-20 h-1 bg-gradient-to-r from-primary to-blue-500 rounded-full mb-8"></div>
             </div>
-
+  
             <div className="space-y-6 text-muted-foreground text-lg leading-relaxed">
               {aboutSectionsLoading ? (
                 <div className="space-y-4">
@@ -64,7 +64,7 @@ export const AboutSection = () => {
                 ))
               )}
             </div>
-
+  
             <div className="flex flex-wrap gap-3">
               {['React', 'TypeScript', 'Node.js', 'Python', 'Three.js', 'UI/UX Design'].map((skill) => (
                 <span
@@ -75,10 +75,15 @@ export const AboutSection = () => {
                 </span>
               ))}
             </div>
-          </div>
-
+          </motion.div>
+  
           {/* Right Column - Stats */}
-          <div className={`grid grid-cols-2 gap-6 ${isVisible ? 'animate-slide-up' : 'opacity-0'}`}>
+          <motion.div 
+            className="grid grid-cols-2 gap-6"
+            initial={{ opacity: 0, y: 50 }}
+            animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+          >
             {statsLoading ? (
               [1, 2, 3, 4].map((i) => (
                 <div key={i} className="glass p-6 rounded-2xl animate-pulse">
@@ -92,12 +97,13 @@ export const AboutSection = () => {
                 <StatCard key={stat.id} stat={stat} delay={index * 200} isVisible={isVisible} />
               ))
             )}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
   );
 };
+  
 
 interface StatCardProps {
   stat: any; // Dynamic stat from database
@@ -141,7 +147,7 @@ const StatCard: React.FC<StatCardProps> = ({ stat, delay, isVisible }) => {
   return (
     <div className="glass p-6 rounded-2xl hover-lift hover:bg-primary/5 transition-all duration-300">
       <div className="flex flex-col items-center text-center space-y-4">
-        <div className="w-12 h-12 gradient-bg rounded-xl flex items-center justify-center">
+        <div className="w-12 h-12 bg-gradient-to-r from-primary to-blue-500 rounded-xl flex items-center justify-center">
           <Icon className="w-6 h-6 text-white" />
         </div>
         <div>

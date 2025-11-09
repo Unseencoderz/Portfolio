@@ -1,0 +1,2712 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<title>Student_job_inbox</title>
+	<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport" />
+	<meta content="" name="description" />
+	<meta content="" name="author" />
+
+	<!-- ================== BEGIN core-css ================== -->
+	<link href="https://erp.psit.ac.in/assets/css/vendor.min.css" rel="stylesheet" />
+	<link href="https://erp.psit.ac.in/assets/css/material/app.min.css" rel="stylesheet" />
+	<!-- ================== END core-css ================== -->
+	<link href="https://erp.psit.ac.in/assets/plugins/jvectormap-next/jquery-jvectormap.css" rel="stylesheet" />
+	<link href="https://erp.psit.ac.in/assets/plugins/gritter/css/jquery.gritter.css" rel="stylesheet" />
+	<link href="https://erp.psit.ac.in/assets/plugins/lity/dist/lity.min.css" rel="stylesheet" />
+	<!-- ================== BEGIN page-css ================== -->
+	<link href="https://erp.psit.ac.in/assets/plugins/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+	<link href="https://erp.psit.ac.in/assets/plugins/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css" rel="stylesheet" />
+	<link href="https://erp.psit.ac.in/assets/plugins/datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css" rel="stylesheet" />
+	<link href="https://erp.psit.ac.in/assets/plugins/datatables.net-colreorder-bs5/css/colReorder.bootstrap5.min.css" rel="stylesheet" />
+	<link href="https://erp.psit.ac.in/assets/plugins/datatables.net-keytable-bs5/css/keyTable.bootstrap5.min.css" rel="stylesheet" />
+	<link href="https://erp.psit.ac.in/assets/plugins/datatables.net-rowreorder-bs5/css/rowReorder.bootstrap5.min.css" rel="stylesheet" />
+	<link href="https://erp.psit.ac.in/assets/plugins/datatables.net-select-bs5/css/select.bootstrap5.min.css" rel="stylesheet" />
+	<link href="https://erp.psit.ac.in/assets/plugins/datatables.net-fixedheader-bs5/css/fixedHeader.bootstrap5.min.css" rel="stylesheet" />
+
+	<!-- ================== END page-css ================== -->
+
+	<!-- Form button css for dropdowns -->
+
+	<!-- ================== BEGIN page-css ================== -->
+	<link href="https://erp.psit.ac.in/assets/plugins/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+	<!-- end -->
+	<link href="https://erp.psit.ac.in/assets/plugins/select2/dist/css/select2.min.css" rel="stylesheet" />
+	<link href="https://erp.psit.ac.in/assets/plugins/bootstrap-datepicker/dist/css/bootstrap-datepicker.css" rel="stylesheet" />
+	<link href="https://erp.psit.ac.in/assets/plugins/bootstrap-timepicker/css/bootstrap-timepicker.min.css" rel="stylesheet" />
+	<link href="https://erp.psit.ac.in/assets/plugins/ion-rangeslider/css/ion.rangeSlider.min.css" rel="stylesheet" />
+	<link href="https://erp.psit.ac.in/assets/plugins/tag-it/css/jquery.tagit.css" rel="stylesheet" />
+	<link href="https://erp.psit.ac.in/assets/plugins/spectrum-colorpicker2/dist/spectrum.min.css" rel="stylesheet" />
+	<link href="https://erp.psit.ac.in/assets/plugins/select-picker/dist/picker.min.css" rel="stylesheet" />
+	<!-- begin psit internal css for charts etc -->
+	<link href="https://erp.psit.ac.in/assets/css/psit/internal.css" rel="stylesheet" />
+	<link href="https://erp.psit.ac.in/assets/css/custumHeading.css" rel="stylesheet" />
+	<link href="https://erp.psit.ac.in/assets/css/custumOwn.css" rel="stylesheet" />
+	<link href="https://erp.psit.ac.in/assets/css/psit/widgets.css" rel="stylesheet" />
+	<!-- ================== END page-css ================== -->
+
+
+	<!-- ================== BEGIN core-js ================== -->
+	<script src="https://erp.psit.ac.in/assets/js/vendor.min.js"></script>
+	<script src="https://erp.psit.ac.in/assets/js/app.min.js"></script>
+	<!-- ================== END core-js ================== -->
+	<!-- ================== BEGIN page-css ================== -->
+	<link href="https://erp.psit.ac.in/assets/plugins/lightbox2/dist/css/lightbox.css" rel="stylesheet" />
+	<!-- ================== END page-css ================== -->
+
+
+	<script>
+		// Declare early-access variables (non-blocking)
+		window.isAllowUsersAccessBackendScript = false;
+	</script>
+
+	<!-- begin common scripts for all pages for changes as required -->
+	<script src="https://erp.psit.ac.in/assets/js/psit/header_common_script.js"></script>
+	<!-- end common script for all pages-->
+
+
+	<!-- sweet alert -->
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+	<!-- begin ams chart js script section -->
+	<!-- begin ams chart js script -->
+	<script src="https://erp.psit.ac.in/assets/plugins/amcharts5/index.js"></script>
+	<script src="https://erp.psit.ac.in/assets/plugins/amcharts5/xy.js"></script>
+	<script src="https://erp.psit.ac.in/assets/plugins/amcharts5/percent.js"></script>
+	<script src="https://erp.psit.ac.in/assets/plugins/amcharts5/radar.js"></script>
+	<script src="https://erp.psit.ac.in/assets/plugins/amcharts5/themes/Animated.js"></script>
+	<!-- internal js file for psit am charts -->
+	<script src="https://erp.psit.ac.in/assets/js/psit/amcharts5.js"></script>
+	<script src="https://erp.psit.ac.in/assets/js/psit/psitCustomChart.js"></script>
+	<!-- end ams chart js script  -->
+
+	<!-- ck editor scripts -->
+	<script type="text/javascript" src="https://erp.psit.ac.in/assets/ckeditor/ckeditor.js"></script>
+	<!-- ck editor scripts -->
+</head>
+
+
+<body>
+
+	<!-- BEGIN #loader -->
+	<div id="loader" class="app-loader">
+		<div class="material-loader">
+			<svg class="circular" viewBox="25 25 50 50">
+				<circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="2" stroke-miterlimit="10"></circle>
+			</svg>
+			<div class="message">Loading...</div>
+		</div>
+	</div>
+	<!-- END #loader -->
+
+	<!-- BEGIN #app -->
+	<div id="app" class="app app-header-fixed app-sidebar-fixed app-with-wide-sidebar">
+		<!-- BEGIN #header -->
+		<div id="header" class="app-header">
+			<!-- BEGIN navbar-header -->
+			<div class="navbar-header">
+				<button type="button" class="navbar-desktop-toggler" data-toggle="app-sidebar-minify">
+					<span class="icon-bar"></span>
+					<span class="icon-bar"></span>
+					<span class="icon-bar"></span>
+				</button>
+				<button type="button" class="navbar-mobile-toggler" data-toggle="app-sidebar-mobile">
+					<span class="icon-bar"></span>
+					<span class="icon-bar"></span>
+					<span class="icon-bar"></span>
+				</button>
+				<a href="https://erp.psit.ac.in/Student/" class="navbar-brand">
+					<!-- <b>PSIT</b> -->
+					<b>PSIT</b>
+
+				</a>
+			</div>
+			<!-- END navbar-header -->
+			<!-- php code from top bar sections  -->
+			
+			<!-- /php code -->
+			<!-- BEGIN header-nav -->
+			<div class="navbar-nav">
+				<!-- <div class="navbar-item">
+					<a href="DashboardTheme" data-toggle="app-header-floating-form" class="navbar-link icon">
+						<i class="material-icons">search</i>
+					</a>
+				</div> -->
+				<div class="navbar-item dropdown">
+					<a href="#" data-bs-toggle="dropdown" class="navbar-link dropdown-toggle icon">
+						<i class="material-icons">inbox</i>
+						<span class="badge">0</span>
+					</a>
+					<div class="dropdown-menu media-list dropdown-menu-end">
+						<div class="dropdown-header">NOTIFICATIONS (0)</div>
+												<a href="https://erp.psit.ac.in/Student/MediaManagerList/" class="dropdown-item media">
+							<div class="media-left">
+								<i class="fa fa-bell media-object bg-red text-white"></i>
+							</div>
+							<div class="media-body">
+								<h6 class="media-heading">Resume&nbsp;&nbsp;<span class="badge bg-red text-white">0</span>
+
+								</h6>
+								<!-- <div class="text-muted fs-11px">3 minutes ago</div> -->
+							</div>
+						</a>
+
+					</div>
+				</div>
+
+				<div class="navbar-item">
+
+
+					<a href="https://erp.psit.ac.in/Erp/Logout" class="btn btn-danger me-15px shadow-sm d-flex align-items-center justify-content-center"> <i class="material-icons  me-5px">logout</i> Log Out</a>
+				</div>
+
+			</div>
+			<!-- END header navigation right -->
+
+			<div class="navbar-floating-form">
+				<button class="search-btn" type="submit"><i class="material-icons">search</i></button>
+				<input type="text" class="form-control" placeholder="Search Something..." />
+				<a href="#" class="close" data-dismiss="app-header-floating-form"><i class="material-icons">close</i></a>
+			</div>
+		</div>
+		<!-- END #header -->
+
+		<!-- BEGIN #sidebar -->
+		<div id="sidebar" class="app-sidebar" data-disable-slide-animation="true" data-bs-theme="dark">
+			<!-- BEGIN scrollbar -->
+			<div class="app-sidebar-content" data-scrollbar="true" data-height="100%">
+
+				
+				<!--/role  -->
+				<!-- BEGIN menu -->
+				<div class="menu">
+					<div class="menu-profile">
+						<a href="javascript:;" class="menu-profile-link" data-toggle="app-sidebar-profile" data-target="#appSidebarProfileMenu">
+							<div class="menu-profile-cover with-shadow"></div>
+							<div class="menu-profile-image" style="overflow: unset; height:auto; width: 80px; ">
+
+																<img src=https://erp.psit.ac.in/assets/img/Simages/2213591.jpg alt="" style="border-radius:4px;" class="shadow" />
+
+
+							</div>
+							<div class="menu-profile-info">
+								<div class="d-flex align-items-center">
+									<div class="flex-grow-1">
+										<b>SAHIL GAUTAM</b>
+									</div>
+									<div class="menu-caret ms-auto"></div>
+								</div>
+								<small> <strong>2201640100255</strong></small>
+							</div>
+						</a>
+					</div>
+
+
+															<div class="menu">
+						<div class="menu-item has-sub active"><a href="javascript:;" class="menu-link"><div class="menu-icon"><i class="material-icons">dashboard</i></div><div class="menu-text">Dashboard</div><div class="menu-caret"></div></a><div class="menu-submenu"><div class="menu-item"><a href="https://erp.psit.ac.in/Student/index" class="menu-link"><div class="menu-text">Home</div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/Student/Dashboard" class="menu-link"><div class="menu-text">My Account</div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/Student/MyTimeTable" class="menu-link"><div class="menu-text">My TimeTable</div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/Student/MyAttendanceDetail" class="menu-link"><div class="menu-text">My Attendance</div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/Student/BiometricAttList" class="menu-link"><div class="menu-text">My Biometric Detail</div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/Student/StudentBooksList" class="menu-link"><div class="menu-text">My Library</div></a></div></div></div><div class="menu-item has-sub"><a href="javascript:;" class="menu-link"><div class="menu-icon"><i class="material-icons">laptop</i></div><div class="menu-text">My Work Space</div><span class="badge"></span><div class="menu-caret"></div></a><div class="menu-submenu"><div class="menu-item"><a href="https://erp.psit.ac.in/Student/MyAttPerSemesterWise" class="menu-link"><div class="menu-text">Attendance Percentage Semester-Wise</div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/Student/StudentDelegationList" class="menu-link"><div class="menu-text">My Delegation</div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/Student/LabAssignmentList" class="menu-link"><div class="menu-text">Labs Assignments</div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/Student/NotesList" class="menu-link"><div class="menu-text">Download Notes</div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/Student/DiscussionAll" class="menu-link"><div class="menu-text">College Wall</div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/Student/ClubJoinList" class="menu-link"><div class="menu-text">PSIT Club (Join Now)</div></a></div></div></div><div class="menu-item"><a href="https://erp.psit.ac.in/Student/OnlineTraining" class="menu-link"><div class="menu-icon"><i class="material-icons">laptop</i></div><div class="menu-text">Online Exam<img src=https://erp.psit.ac.in/assets/img/icon/new.gif></div><span class="badge"></span></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/Student/EventList" class="menu-link"><div class="menu-icon"><i class="material-icons">event</i></div><div class="menu-text">Events</div><span class="badge"></span></a></div><div class="menu-item has-sub"><a href="javascript:;" class="menu-link"><div class="menu-icon"><i class="material-icons">cloud_upload</i></div><div class="menu-text">Upload Documents</div><span class="badge">new</span><div class="menu-caret"></div></a><div class="menu-submenu"><div class="menu-item"><a href="https://erp.psit.ac.in/Student/MediaManager" class="menu-link"><div class="menu-text">Add Media Manager</div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/Student/MediaManagerList" class="menu-link"><div class="menu-text">Media Manager List</div></a></div></div></div><div class="menu-item has-sub"><a href="javascript:;" class="menu-link"><div class="menu-icon"><i class="material-icons">assignment</i></div><div class="menu-text">Interview Questions<img src=https://erp.psit.ac.in/assets/img/icon/new.gif></div><span class="badge"></span><div class="menu-caret"></div></a><div class="menu-submenu"><div class="menu-item"><a href="https://erp.psit.ac.in/assets/InfyNotes/C.pdf" class="menu-link"target=_blank><div class="menu-text">C</div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/assets/InfyNotes/J.pdf" class="menu-link"target=_blank><div class="menu-text">Java</div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/assets/InfyNotes/HR.pdf" class="menu-link"target=_blank><div class="menu-text">HR</div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/assets/InfyNotes/SE.pdf" class="menu-link"target=_blank><div class="menu-text">Software Engineering</div></a></div></div></div><div class="menu-item has-sub"><a href="javascript:;" class="menu-link"><div class="menu-icon"><i class="material-icons">assignment</i></div><div class="menu-text">MCQ for Students<img src=https://erp.psit.ac.in/assets/img/icon/new.gif></div><span class="badge"></span><div class="menu-caret"></div></a><div class="menu-submenu"><div class="menu-item"><a href="https://erp.psit.ac.in/assets/InfyNotes/Python.pdf" class="menu-link"target=_blank><div class="menu-text">Python</div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/assets/InfyNotes/DBMS-NOSQLMongoDBMCQ.pdf" class="menu-link"target=_blank><div class="menu-text">NOSQL MongoDB</div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/assets/InfyNotes/DBMSMCQFINAL.pdf" class="menu-link"target=_blank><div class="menu-text">DBMS</div></a></div></div></div><div class="menu-item has-sub"><a href="javascript:;" class="menu-link"><div class="menu-icon"><i class="material-icons">miscellaneous_services</i></div><div class="menu-text">Miscellaneous </div><span class="badge"></span><div class="menu-caret"></div></a><div class="menu-submenu"><div class="menu-item"><a href="https://erp.psit.ac.in/Student/Feedback" class="menu-link"><div class="menu-text">Student FeedBack<img src=https://erp.psit.ac.in/assets/img/icon/new.gif></div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/Student/DepartmentalNoticeBoard" class="menu-link"><div class="menu-text">Departmental Notice Board</div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/Student/StudentCommentsList" class="menu-link"><div class="menu-text">My Comments</div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/Student/SammvadList" class="menu-link"><div class="menu-text">Activity Wall</div></a></div><div class="menu-item"><a href="#" class="menu-link"><div class="menu-text">Hostel Wall</div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/Student/AchievementRequest" class="menu-link"><div class="menu-text">Share your achievement<img src=https://erp.psit.ac.in/assets/img/icon/new.gif></div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/Student/StudentBooksList" class="menu-link"><div class="menu-text">Fine (Click) My Library</div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/assets/InfyNotes/InterviewQuestions.doc" class="menu-link"><div class="menu-text">Ericsson (Facts/ Q&A)</div></a></div><div class="menu-item"><a href="https://erp.psit.ac.in/Student/SportsJoinList" class="menu-link"><div class="menu-text">Footprint : Sport Event</div></a></div></div></div>					</div>
+
+
+
+					<!-- BEGIN minify-button -->
+					<div class="menu-item d-flex">
+						<a href="javascript:;" class="app-sidebar-minify-btn ms-auto d-flex align-items-center text-decoration-none" data-toggle="app-sidebar-minify" style="background-color: #00BCD4; "><i class="fa fa-angle-double-left" style="color:#fff"></i></a>
+					</div>
+					<!-- END minify-button -->
+				</div>
+				<!-- END menu -->
+				<!-- chart section attendance data -->
+				<div class="row p-3">
+					<!-- <div id="placementYearWise"></div> -->
+				</div>
+			</div>
+			<!-- END scrollbar -->
+
+		</div>
+		<div class="app-sidebar-bg" data-bs-theme="dark"></div>
+		<div class="app-sidebar-mobile-backdrop"><a href="#" data-dismiss="app-sidebar-mobile" class="stretched-link"></a></div>
+		<!-- END #sidebar --><style>
+	.fixed-table {
+		table-layout: fixed;
+		/* enforce fixed column width */
+		width: 100%;
+		/* take full width */
+		word-wrap: break-word;
+		/* wrap long text */
+	}
+
+	.fixed-table td:first-child {
+		width: 40%;
+		/* label column */
+		white-space: nowrap;
+		/* keep labels in one line */
+	}
+
+	.fixed-table td:last-child {
+		width: 60%;
+		/* value column */
+	}
+</style>
+
+<!-- begin #content -->
+<div id="content" class="content">
+	  <div class="mt-2 mb-2">&nbsp;&nbsp;</div>
+
+
+
+
+<style>
+  .content {
+    padding-top: 0 !important;
+  }
+
+  .report_header_btn {
+    border-radius: 35px;
+    padding: 10px 12px;
+    color: #fff;
+    min-width: 100px;
+    font-size: 14px;
+    -webkit-transition: all 0.5s;
+    -o-transition: all 0.5s;
+    -ms-transition: all 0.5s;
+    -moz-transition: all 0.5s;
+    transition: all 0.5s;
+    text-decoration: none;
+    box-shadow: rgb(223 217 217 / 22%) 1px 4px 7px 0px;
+    background-color: #000;
+    text-align: center;
+  }
+
+  .btn_rh_1 {
+    background: #ff4157;
+    border: 1px solid #ff4157;
+  }
+
+  .btn_rh_2 {
+    background: #4285f4;
+    border: 1px solid #4285f4;
+  }
+
+  .btn_rh_3 {
+    background: #35d8a1;
+    border: 1px solid #35d8a1;
+  }
+
+  .btn_rh_4 {
+    background: #efa44b;
+    border: 1px solid #efa44b;
+  }
+
+  .btn_rh_5 {
+    background: #111111;
+    border: 1px solid #111111;
+  }
+
+  .btn_rh_6 {
+    background: #eaeaea;
+    border: 2px solid #eaeaea;
+    color: #111111;
+  }
+
+  .btn_rh_11 {
+    background: transparent;
+    border: 2px solid #ff4157;
+    color: #ff4157;
+  }
+
+  .btn_rh_22 {
+    background-color: #fff;
+    border: 2px solid #4285f4;
+    color: #4285f4;
+  }
+
+  .btn_rh_22:hover {
+    background: #4285f4;
+    color: #fff;
+  }
+
+  .btn_rh_33 {
+    background: transparent;
+    border: 2px solid #35d8a1;
+    color: #35d8a1;
+  }
+
+  .btn_rh_33:hover {
+    background: #35d8a1;
+    color: #fff;
+  }
+
+  .btn_rh_44 {
+    background: transparent;
+    border: 2px solid #efa44b;
+    color: #efa44b;
+  }
+
+  .btn_rh_44:hover {
+    background: #efa44b;
+    color: #fff;
+  }
+
+  .btn_rh_55 {
+    background: transparent;
+    border: 2px solid #111111;
+    color: #111111;
+  }
+
+  .btn_rh_55:hover {
+    background: #111111;
+    color: #fff;
+  }
+
+  .btn_rh_66 {
+    background: transparent;
+    border: 2px solid #eaeaea;
+    color: #111111;
+  }
+
+  .btn_rh_66:hover {
+    background: #eaeaea;
+    color: #fff;
+  }
+
+  .btn_rh_11:hover {
+    background: #ff4157;
+    color: #fff;
+  }
+</style>	<!-- begin form row -->
+	<div class="row">
+
+
+		<!-- begin col-12 -->
+		<div class="col-md-12">
+			<!-- begin panel -->
+			<div class="panel panel-inverse report_body">
+				<div class="panel-heading">
+					<h4 class="panel-title">Job Inbox</h4>
+					<div class="panel-heading-btn">
+						<a href="javascript:;" class="btn btn-xs btn-icon btn-default" data-toggle="panel-expand"><i class="fa fa-expand"></i></a>
+						<a href="javascript:;" class="btn btn-xs btn-icon btn-success" data-toggle="panel-reload"><i class="fa fa-redo"></i></a>
+						<a href="javascript:;" class="btn btn-xs btn-icon btn-warning" data-toggle="panel-collapse"><i class="fa fa-minus"></i></a>
+						<a href="javascript:;" class="btn btn-xs btn-icon btn-danger" data-toggle="panel-remove"><i class="fa fa-times"></i></a>
+					</div>
+				</div>
+				<div class="panel-body">
+
+					<div align="left">
+						<ul class="result-list">
+							<li><b title="Companies in which you aren't eligible"><img src="https://erp.psit.ac.in/assets/img/placement/Hand-Image.png" width="3%" /><a target="_blank" href="https://erp.psit.ac.in/CR/StudentJobinboxNoteligible" style="text-decoration: underline;">Companies Not Eligible</a></b></li>
+						</ul>
+						<hr>
+					</div>
+					</p>
+					<!-- end page-header -->
+
+					<div class="row">
+						<!-- begin col-12 -->
+						<div class="col-md-12 col-12">
+							<!-- begin panel -->
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/8074-protonshub_technologies_logo.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/8074-protonshub_technologies_logo.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Protonshub Technologies</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>September 6, 2025, 9:31 am</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>07 Sep 2025 [20:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+																						<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8074/23477371" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Indmoney</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>September 6, 2025, 9:16 am</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>07 Sep 2025 [23:59]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+																						<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8073/852747932" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/8072-7628-7453-7261-1704351215489.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/8072-7628-7453-7261-1704351215489.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Ltimindtree</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>September 5, 2025, 3:19 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>08 Sep 2025 [11:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on September 5, 2025, 4:14 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8072/1098185605" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/8070-myntra_logo.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/8070-myntra_logo.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Myntra </b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>September 5, 2025, 10:52 am</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>15 Sep 2025 [09:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+																						<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8070/1917308469" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/8068-Uno_Minda.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/8068-Uno_Minda.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Uno Minds 6.0</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>September 5, 2025, 9:52 am</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>10 Sep 2025 [13:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on September 5, 2025, 3:25 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8068/927044412" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/8067-indmoney_logo.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/8067-indmoney_logo.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Indmoney</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>September 4, 2025, 4:06 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>05 Sep 2025 [09:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on September 4, 2025, 4:29 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8067/1128120657" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/8064-NopalCyber_Logo.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/8064-NopalCyber_Logo.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Nopalcyber</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>September 3, 2025, 12:50 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>05 Sep 2025 [10:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on September 3, 2025, 1:47 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8064/372140528" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/8060-sopra_banking_software_logo.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/8060-sopra_banking_software_logo.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Sbs (sopra Banking Software)</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>September 1, 2025, 3:28 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b>To be Disclosed</b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>03 Sep 2025 [11:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on September 1, 2025, 3:41 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8060/1896143345" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/8055-A_P__Moller_Maersk-_Technology_Internship_2025-_Corporate_Platforms_X_PSIT.pdf" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/8055-A_P__Moller_Maersk-_Technology_Internship_2025-_Corporate_Platforms_X_PSIT.pdf" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>A.p. Moller - Maersk</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>August 30, 2025, 2:57 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>31 Aug 2025 [18:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on August 31, 2025, 4:47 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8055/452857262" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/8056-Buyhatke.png" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/8056-Buyhatke.png" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Buyhatke</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>August 30, 2025, 1:35 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>31 Aug 2025 [23:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on August 30, 2025, 2:26 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8056/559407695" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/8052-meetmux_logo.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/8052-meetmux_logo.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Meetmux</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>August 30, 2025, 1:28 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>01 Sep 2025 [13:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on August 30, 2025, 2:26 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8052/1659817993" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/8050-BlogVault.png" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/8050-BlogVault.png" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Blogvault</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>August 30, 2025, 10:05 am</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>01 Sep 2025 [10:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on August 30, 2025, 2:24 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8050/598759580" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/8039-7377-sap_logo.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/8039-7377-sap_logo.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Sap</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>August 25, 2025, 8:32 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>26 Aug 2025 [15:50]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on August 25, 2025, 9:32 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8039/1838269140" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/8034-1637134975151.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/8034-1637134975151.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Rocked</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>August 21, 2025, 4:57 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b>To be Disclosed</b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>22 Aug 2025 [23:59]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on August 21, 2025, 6:43 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8034/1602492518" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/8028-1690372211580.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/8028-1690372211580.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Sprouts.ai </b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>August 20, 2025, 2:49 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b>2025-08-22</b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>22 Aug 2025 [13:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on August 22, 2025, 9:40 am" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8028/1541450403" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/8027-7966-7604-7378-6091-5919-5011-4510-4440-jtg.png" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/8027-7966-7604-7378-6091-5919-5011-4510-4440-jtg.png" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Jtg E-business Software Pvt Ltd (associate Software Developer)</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>August 19, 2025, 4:53 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b>2025-08-23</b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>21 Aug 2025 [18:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+																						<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8027/117013722" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/8026-7544-Telaverge-Logo.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/8026-7544-Telaverge-Logo.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Telaverge Communications</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>August 19, 2025, 3:50 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b>2025-08-22</b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>20 Aug 2025 [16:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on August 20, 2025, 3:28 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8026/1060340147" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/8025-lokal_app_logo.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/8025-lokal_app_logo.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Lokal</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>August 19, 2025, 2:28 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>20 Aug 2025 [23:59]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on August 19, 2025, 6:00 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8025/916462224" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/8023-atlan_hq_logo.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/8023-atlan_hq_logo.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Atlan</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>August 19, 2025, 11:25 am</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>24 Aug 2025 [23:59]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on August 19, 2025, 12:19 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8023/1206281606" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/8022-tredence_logo.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/8022-tredence_logo.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Tredence Inc.</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>August 18, 2025, 1:58 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>20 Aug 2025 [11:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on August 18, 2025, 6:18 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8022/502970380" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/8020-affordmed_logo.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/8020-affordmed_logo.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Affordmed</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>August 14, 2025, 9:48 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>17 Aug 2025 [23:59]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+																						<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8020/1533537389" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/8016-Commvault_Logo.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/8016-Commvault_Logo.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Commvault</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>August 13, 2025, 6:29 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>17 Aug 2025 [21:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on August 13, 2025, 8:24 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8016/2048340949" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/8015.jpeg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/8015.jpeg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Quicket Solutions</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>August 13, 2025, 11:57 am</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>14 Aug 2025 [13:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on August 13, 2025, 1:46 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/8015/607144564" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/7995-gocobalt_logo.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/7995-gocobalt_logo.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Cobalt</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>July 31, 2025, 9:59 am</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>01 Aug 2025 [12:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on July 31, 2025, 10:06 am" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/7995/1865622215" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/7990-7339-6781-6079-unthinkable.png" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/7990-7339-6781-6079-unthinkable.png" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Unthinkable Solutions (daffodil Software)</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>July 29, 2025, 9:24 am</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b>2025-08-26</b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>31 Jul 2025 [10:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on July 29, 2025, 10:27 am" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/7990/1834567673" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/7987-images.png" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/7987-images.png" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Tcs Codevita</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>July 24, 2025, 2:55 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>31 Jul 2025 [23:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on July 29, 2025, 10:28 am" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/7987/2129295054" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/7984-diligencevault_logo.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/7984-diligencevault_logo.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Diligencevault</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>July 23, 2025, 12:14 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>24 Jul 2025 [13:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on July 23, 2025, 12:28 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/7984/195990112" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/7983-Recruit_CRM.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/7983-Recruit_CRM.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Recruit Crm</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>July 22, 2025, 2:54 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>24 Jul 2025 [09:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on July 23, 2025, 12:28 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/7983/931900508" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/7981-DeltaX_India.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/7981-DeltaX_India.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Deltax</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>July 18, 2025, 3:31 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b>2025-07-28</b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>20 Jul 2025 [23:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on July 18, 2025, 6:51 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/7981/384646266" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/7980-rtc.png" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/7980-rtc.png" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Rtcamp</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>July 18, 2025, 11:50 am</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b>2025-07-31</b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>20 Jul 2025 [23:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on July 18, 2025, 12:15 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/7980/997000681" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/7973-7577-6851-6838-6611-6436-1664197007563.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/7973-7577-6851-6838-6611-6436-1664197007563.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Hcltech</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>July 8, 2025, 4:19 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b>2025-07-23</b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>11 Jul 2025 [09:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on July 9, 2025, 9:23 am" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/7973/2135477274" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/7972-epam_systems_logo_(1).jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/7972-epam_systems_logo_(1).jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Epam</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>July 7, 2025, 5:04 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>09 Jul 2025 [10:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on July 7, 2025, 6:08 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/7972/1536810722" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/7970-ParkPlus.png" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/7970-ParkPlus.png" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Park+</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>July 2, 2025, 1:41 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b>To be Disclosed</b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>03 Jul 2025 [16:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+																						<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/7970/633990467" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/7966-7604-7378-6091-5919-5011-4510-4440-jtg.png" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/7966-7604-7378-6091-5919-5011-4510-4440-jtg.png" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Jtg E-business Software Pvt Ltd (software Developer) </b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>July 1, 2025, 12:07 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>04 Jul 2025 [09:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on July 1, 2025, 12:22 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/7966/183956813" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/7965-7604-7378-6091-5919-5011-4510-4440-jtg.png" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/7965-7604-7378-6091-5919-5011-4510-4440-jtg.png" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Jtg E-business Software Pvt Ltd (front End Developer)</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>July 1, 2025, 11:59 am</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b></b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>04 Jul 2025 [09:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on July 1, 2025, 12:22 pm" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/7965/1589032357" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/7968-coforge_tech_logo.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/7968-coforge_tech_logo.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Coforge</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>June 30, 2025, 4:08 pm</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b>2025-08-18</b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>02 Jul 2025 [15:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on July 1, 2025, 6:43 am" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/7968/1962990203" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/7962-procdna_logo.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/7962-procdna_logo.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Procdna</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>June 25, 2025, 11:00 am</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b>To be Disclosed</b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>08 Jul 2025 [23:59]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on June 25, 2025, 11:03 am" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/7962/567585743" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+							
+								<div class="row g-0">
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0" align="center">
+										<!-- <div class="result-image" style="width: 150px;height: 70px;background: none;"> -->
+										<!-- <div class="ml-3"> -->
+										<!-- <img width="100%" src="https://erp.psit.ac.in/assets/placement_companies/7960-Juspay_Logo.jpg" alt="" height="100px;" width="50px;" /> -->
+										<img src="https://erp.psit.ac.in/assets/placement_companies/7960-Juspay_Logo.jpg" alt="" height="150px;" width="150px;" />
+
+									</div>
+									<!-- <div class="col-md-6 col-12 border-end"> -->
+									<div class="col-md-6 col-lg-6 col-12 p-0 m-0">
+										<h6 class="title"> </h6>
+										<table class="table table-striped table-bordered align-middle fixed-table" width="100%">
+											<tr>
+												<!-- width="250px;" -->
+												<td>Company Name</td>
+												<!-- <td>:</td> -->
+												<td><b>Juspay</b></td>
+											</tr>
+											<tr>
+												<td>Job Post Date</td>
+												<!-- <td>:</td> -->
+												<td><b>June 25, 2025, 10:55 am</b></td>
+											</tr>
+											<tr>
+												<td>Interview Date</td>
+												<!-- <td>:</td> -->
+												<td><b>07 July 2025</b></td>
+											</tr>
+											<tr>
+												<td>Last Date to Apply</td>
+												<!-- <td>:</td> -->
+												<td><b>28 Jun 2025 [16:00]</b></td>
+											</tr>
+										</table>
+										<!-- <p class="desc" style="visibility: hidden">
+											Nunc et ornare ligula. Aenean commodo lectus turpis, eu laoreet risus lobortis quis. Suspendisse vehicula mollis magna vel aliquet. Donec ac tempor neque, convallis euismod mauris. Integer dictum dictum ipsum quis viverra.
+										</p> -->
+										<!--<div class="btn-row">
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Analytics"><i class="fa fa-fw fa-bar-chart-o"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Tasks"><i class="fa fa-fw fa-tasks"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Configuration"><i class="fa fa-fw fa-cog"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Performance"><i class="fa fa-fw fa-tachometer"></i></a>
+                                        <a href="javascript:;" data-toggle="tooltip" data-container="body" data-title="Users"><i class="fa fa-fw fa-user"></i></a>
+                                    		</div>-->
+									</div>
+									<div class="col-md-3 col-lg-3 col-12 p-0 m-0">
+										<!--<small>view JD</small>-->
+																				<div style=" display: flex; align-items: center;justify-content: center; background: none;">
+											<img src="https://erp.psit.ac.in/assets/img/applied_successfully.png" style="background: none;" width="115px" title="Applied on June 25, 2025, 10:59 am" />											<!--<h5>Applied Successfully</h5>-->
+										</div>
+										<div align="center" class="">
+											<a target="_blank" href="https://erp.psit.ac.in/CR/job_description/1/7960/1687021204" class="mb-2 btn btn-danger btn-block">View Job Description</a>
+										</div>
+									</div>
+								</div>
+								<hr>
+													</div>
+					</div>
+
+					<!-- end panel -->
+				</div>
+				<!-- begin row -->
+
+
+			</div>
+		</div>
+	</div>
+</div>
+<!-- end #content -->
+<style>
+	#gradient {
+		font-size: 24px;
+		font-weight: 600;
+		text-shadow: 0 1px 0 #ccc, 0 2px 0 #c9c9c9, 0 3px 0 #bbb, 0 4px 0 #b9b9b9, 0 5px 0 #aaa, 0 6px 1px rgba(0, 0, 0, .1), 0 0 5px rgba(0, 0, 0, .1), 0 1px 3px rgba(0, 0, 0, .3), 0 3px 5px rgba(0, 0, 0, .2), 0 5px 10px rgba(0, 0, 0, .25), 0 10px 10px rgba(0, 0, 0, .2), 0 20px 20px rgba(0, 0, 0, .15);
+		background: rgba(255, 0, 35, 0.26)
+	}
+</style><!-- BEGIN theme-panel -->
+<div class="theme-panel">
+	<!-- <a href="javascript:;" data-toggle="theme-panel-expand" class="theme-collapse-btn"><i class="fa fa-cog"></i></a> -->
+</div>
+<!-- END theme-panel -->
+<!-- BEGIN scroll-top-btn -->
+<a href="javascript:;" class="btn btn-icon btn-circle btn-theme btn-scroll-to-top" data-toggle="scroll-to-top"><i class="fa fa-angle-up"></i></a>
+<!-- END scroll-top-btn -->
+</div>
+<!-- END #app -->
+
+<!-- ================== BEGIN page-js ================== -->
+<script src="https://erp.psit.ac.in/assets/plugins/datatables.net/js/dataTables.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/datatables.net-colreorder/js/dataTables.colReorder.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/datatables.net-colreorder-bs5/js/colReorder.bootstrap5.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/datatables.net-keytable/js/dataTables.keyTable.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/datatables.net-keytable-bs5/js/keyTable.bootstrap5.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/datatables.net-rowreorder/js/dataTables.rowReorder.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/datatables.net-rowreorder-bs5/js/rowReorder.bootstrap5.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/datatables.net-select/js/dataTables.select.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/datatables.net-select-bs5/js/select.bootstrap5.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/datatables.net-buttons-bs5/js/buttons.bootstrap5.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/datatables.net-buttons/js/buttons.colVis.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/datatables.net-buttons/js/buttons.html5.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/datatables.net-buttons/js/buttons.print.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/datatables.net-fixedheader/js/dataTables.fixedHeader.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/datatables.net-fixedheader-bs5/js/fixedHeader.bootstrap5.min.js"></script>
+
+<script src="https://erp.psit.ac.in/assets/plugins/pdfmake/build/pdfmake.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/pdfmake/build/vfs_fonts.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/jszip/dist/jszip.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/js/demo/table-manage-combine.demo.js"></script>
+
+
+
+<!-- ================== BEGIN page-js ================== -->
+<script src="https://erp.psit.ac.in/assets/plugins/jquery-sparkline/jquery.sparkline.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/moment/min/moment.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/bootstrap-daterangepicker/daterangepicker.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/select2/dist/js/select2.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/bootstrap-datepicker/dist/js/bootstrap-datepicker.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/bootstrap-timepicker/js/bootstrap-timepicker.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/ion-rangeslider/js/ion.rangeSlider.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/jquery.maskedinput/src/jquery.maskedinput.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/jquery-migrate/dist/jquery-migrate.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/tag-it/js/tag-it.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/clipboard/dist/clipboard.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/spectrum-colorpicker2/dist/spectrum.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/select-picker/dist/picker.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/js/demo/form-plugins.demo.js"></script>
+<!-- ================== END page-js ================== -->
+<script src="https://erp.psit.ac.in/assets/plugins/@highlightjs/cdn-assets/highlight.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/js/demo/render.highlight.js"></script>
+<!-- Gritter JS -->
+<script src="https://erp.psit.ac.in/assets/plugins/gritter/js/jquery.gritter.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/js/demo/dashboard.js"></script>
+
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/lity/dist/lity.min.js"></script>
+
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+<!-- ================== END page-js ================== -->
+<!-- Form button dropdown scripts -->
+
+
+<!-- editor  script-->
+<link href="https://erp.psit.ac.in/assets/plugins/bootstrap3-wysihtml5-bower/dist/bootstrap3-wysihtml5.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/bootstrap3-wysihtml5-bower/dist/bootstrap3-wysihtml5.all.min.js"></script>
+
+<!-- gallery js  -->
+<!-- ================== BEGIN page-js ================== -->
+<script src="https://erp.psit.ac.in/assets/plugins/isotope-layout/dist/isotope.pkgd.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/plugins/lightbox2/dist/js/lightbox.min.js"></script>
+<script src="https://erp.psit.ac.in/assets/js/demo/gallery.demo.js"></script>
+<!-- ================== END page-js ================== -->
+
+
+
+
+<!-- Cloudflare Rocket Loader -->
+<!-- <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="276ccf83d9e8bd042470fdf9-|49" defer></script> -->
+
+<!-- Cloudflare Insights -->
+<!-- <script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y..." data-cf-beacon='{"rayId":"...","version":"2025.1.0","r":1,"token":"..."}' crossorigin="anonymous"></script> -->
+
+<!-- end gallery js -->
+<script src="https://erp.psit.ac.in/assets/ckeditor/ckeditor.js"></script>
+
+<!-- Swiper documents  css scripts CSS -->
+<link rel="stylesheet" href="https://erp.psit.ac.in/assets/plugins/swiper/swiper-bundle.min.css" />
+<script src="https://erp.psit.ac.in/assets/plugins/swiper/swiper-bundle.min.js"></script>
+
+
+
+
+
+<script>
+	// set Top5Placements chart data
+	const roleAtFooter = "CR";
+	const rolePageAtFooter = "Student_job_inbox";
+	// console.log(Top5Placements);
+</script>
+
+<!-- begin common scripts for all pages for changes as required -->
+<script src="https://erp.psit.ac.in/assets/js/psit/footer_common_script.js"></script>
+<!-- end common script for all pages-->
+
+</body>
+
+</html>

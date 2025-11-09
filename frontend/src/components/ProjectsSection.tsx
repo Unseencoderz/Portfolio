@@ -7,86 +7,7 @@ import Tilt from 'react-parallax-tilt';
 import { useOptimizedImageLoading } from '@/hooks/use-performance';
 import { useProjects, useProjectCount } from '@/hooks/use-portfolio-data';
 
-const projects = [
-  {
-    id: 1,
-    title: "ChargeEase - EV Charging Platform",
-    description: "Comprehensive web platform to locate and manage EV charging stations with real-time slot booking and availability status.",
-    longDescription: "ChargeEase revolutionizes electric vehicle charging infrastructure by providing a seamless platform for locating, booking, and managing EV charging stations. Built with the MERN stack, it features real-time availability tracking, secure payment integration, and user-friendly interface for both station owners and EV drivers.",
-    image: "https://images.unsplash.com/photo-1593941707882-a5bac6861d75?w=800&h=500&fit=crop",
-    tech: ["MERN Stack", "WebSockets", "Tailwind CSS", "Firebase"],
-    category: "Full-Stack",
-    status: "Live",
-    year: "2024",
-    github: "https://github.com/Unseencoderz/chargeease",
-    live: "https://chargease.netlify.app/",
-    featured: true,
-    stats: {
-      views: "8.5K",
-      stars: "67",
-      users: "1.2K"
-    }
-  },
-  {
-    id: 2,
-    title: "Realtime Multiplayer Game",
-    description: "4-in-a-row online game with real-time multiplayer functionality and integrated chat system for seamless gaming experience.",
-    longDescription: "An engaging multiplayer gaming platform featuring the classic 4-in-a-row game with real-time synchronization. Players can compete online with integrated chat functionality, making gaming social and interactive. Built with modern web technologies for smooth, lag-free gameplay.",
-    image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&h=500&fit=crop",
-    tech: ["React", "Node.js", "Socket.io", "MongoDB"],
-    category: "Full-Stack",
-    status: "Live",
-    year: "2024",
-    github: "https://github.com/Unseencoderz/Gaming-website",
-    live: "https://keen-hummingbird-2290d8.netlify.app/",
-    featured: true,
-    stats: {
-      views: "6.3K",
-      stars: "45",
-      users: "890"
-    }
-  },
-  {
-    id: 5,
-    title: "Portfolio Website",
-    description: "Modern portfolio website with 3D animations, glassmorphism effects, and interactive features to showcase development skills.",
-    longDescription: "A stunning portfolio website built with React, TypeScript, and Framer Motion. Features include 3D animations, glassmorphism UI, dark/light mode, interactive skill maps, and responsive design. Showcases modern web development techniques and best practices.",
-    image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&h=500&fit=crop",
-    tech: ["React", "TypeScript", "Framer Motion", "Tailwind CSS"],
-    category: "Full-Stack",
-    status: "Live",
-    year: "2024",
-    github: "https://github.com/Unseencoderz/glitch-dream-portal",
-    live: "https://sahil-gautam-portfolio.netlify.app/",
-    featured: true,
-    stats: {
-      views: "3.2K",
-      stars: "28",
-      users: "540"
-    }
-  },
-  {
-    id: 8,
-    title: "Task Management App",
-    description: "Collaborative task management platform with real-time updates, team collaboration, and progress tracking features.",
-    longDescription: "A comprehensive task management solution designed for teams and individuals. Features include real-time collaboration, task assignment, progress tracking, deadline management, and team communication tools. Built with modern web technologies for seamless user experience.",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=500&fit=crop",
-    tech: ["React", "Node.js", "Socket.io", "MongoDB"],
-    category: "Full-Stack",
-    status: "Live",
-    year: "2024",
-    github: "https://github.com/Unseencoderz/task-manager",
-    live: "https://task-manager-app.netlify.app/",
-    featured: true,
-    stats: {
-      views: "3.8K",
-      stars: "29",
-      users: "520"
-    }
-  }
-];
-
-const categories = ["All", "Full-Stack", "Mobile", "AI/ML"];
+// Projects are now fetched dynamically from the database via useProjects hook
 
 // Memoized Project Card Component
 const ProjectCard = React.memo<{
@@ -126,9 +47,9 @@ const ProjectCard = React.memo<{
         transitionSpeed={1000}
         gyroscope={false} // Disable gyroscope for better mobile performance
       >
-        <div className="relative bg-card/80 backdrop-blur-sm rounded-2xl overflow-hidden border border-border/20 hover:border-primary/30 transition-all duration-300 group-hover:shadow-2xl group-hover:shadow-primary/10">
+        <div className="relative bg-card/80 backdrop-blur-sm rounded-2xl overflow-hidden border border-border/20 hover:border-primary/30 transition-all duration-300 group-hover:shadow-2xl group-hover:shadow-primary/10 h-full flex flex-col">
           {/* Project Image */}
-          <div className="relative h-48 sm:h-56 overflow-hidden">
+          <div className="relative h-48 sm:h-56 overflow-hidden flex-shrink-0">
             {!imageLoaded && (
               <div className="absolute inset-0 bg-muted/50 animate-pulse" />
             )}
@@ -183,9 +104,9 @@ const ProjectCard = React.memo<{
           </div>
 
           {/* Project Info */}
-          <div className="p-6">
+          <div className="p-6 flex flex-col flex-grow">
             <div className="flex items-start justify-between mb-3">
-              <h3 className="text-xl font-bold group-hover:text-primary transition-colors duration-300 line-clamp-2">
+              <h3 className="text-xl font-bold group-hover:text-primary transition-colors duration-300 line-clamp-2 flex-1">
                 {project.title}
               </h3>
               <span className="text-sm text-muted-foreground ml-2 flex-shrink-0">
@@ -193,7 +114,7 @@ const ProjectCard = React.memo<{
               </span>
             </div>
             
-            <p className="text-muted-foreground text-sm mb-4 line-clamp-3 leading-relaxed">
+            <p className="text-muted-foreground text-sm mb-4 line-clamp-3 leading-relaxed min-h-[4.5rem]">
               {project.description}
             </p>
             
@@ -230,15 +151,17 @@ const ProjectCard = React.memo<{
               </div>
             </div>
             
-            {/* Action Button */}
-            <Button
-              onClick={handleSelect}
-              variant="outline"
-              className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300"
-            >
-              Learn More
-              <Eye className="ml-2 h-4 w-4" />
-            </Button>
+            {/* Action Button - Pushed to bottom */}
+            <div className="mt-auto">
+              <Button
+                onClick={handleSelect}
+                variant="outline"
+                className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300"
+              >
+                Learn More
+                <Eye className="ml-2 h-4 w-4" />
+              </Button>
+            </div>
           </div>
         </div>
       </Tilt>
@@ -409,7 +332,7 @@ export const ProjectsSection = () => {
                 <div>
                   <h3 className="text-3xl font-bold mb-4">{selectedProject.title}</h3>
                   <p className="text-muted-foreground mb-6 leading-relaxed">
-                    {selectedProject.long_description}
+                    {selectedProject.long_description || selectedProject.description}
                   </p>
                   
                   <div className="flex flex-wrap gap-2 mb-6">
