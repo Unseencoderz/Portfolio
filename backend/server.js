@@ -16,7 +16,7 @@ app.use(helmet());
 // Rate limiting
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 5, // limit each IP to 5 requests per windowMs
+  max: 15, // limit each IP to 5 requests per windowMs
   message: {
     error: 'Too many requests from this IP, please try again later.',
   },
