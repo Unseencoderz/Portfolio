@@ -14,7 +14,7 @@
     "optimize-images": "echo 'Run image optimization tools manually'",
     "audit-deps": "npm audit --audit-level=moderate",
     "test:setup": "node test-setup.js",
-    "postinstall": "npm rebuild rollup --force && npm rebuild @swc/core --force"
+    "postinstall": "npm rebuild rollup --force"
 
     
   },
@@ -57,7 +57,7 @@
     "@types/node": "^22.5.5",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
-    "@vitejs/plugin-react-swc": "^3.5.0",
+    "@vitejs/plugin-react": "^4.3.1",
     "autoprefixer": "^10.4.20",
     "eslint": "^9.9.0",
     "eslint-plugin-react-hooks": "^5.1.0-rc.0",
